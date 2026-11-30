@@ -107,7 +107,8 @@ Cuando en la reunión semanal te dé sus números, apúntalos aquí. Los número
 
 ## Lo que lee cualquiera
 
-- `marco_estado/checks`: lo que ella ha marcado. `dia-AAAA-MM-DD: true` = publicó ese día. `st-AAAA-MM-DD-n: true` = subió la story n.
+- `marco_estado/checks`: lo que ella ha marcado. `dia-AAAA-MM-DD: true` = publicó ese día. `st-AAAA-MM-DD-n: true` = subió la story n. `pz-AAAA-MM-DD-n: true` = publicó la pieza n de ese día (empieza en 0). Un día cuenta como publicado si tiene `dia-…` o si todas sus piezas tienen `pz-…`. Ella puede mover piezas de un día a otro desde la Consola: lee siempre `marco_dias` antes de dar por hecho en qué día está cada pieza.
+- `marco_prep` también recibe las tareas que ella apunta desde la bombilla (con `tuya: true` y, si la puso, `cuando`).
 - `tareas/ID`: sus tareas `{ texto, creada, hecha }`. `hecha` es la fecha en que la marcó o null.
 
 ## Perfil y ajustes

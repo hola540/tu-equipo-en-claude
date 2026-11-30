@@ -761,6 +761,14 @@ button.clara[data-open="clara"]{display:none!important}
 .cleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:14px}.cleg span{display:inline-flex;align-items:center;gap:6px}.cleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
 .inf .inf-h{font:700 22px/1.25 var(--fd);margin:6px 0 12px}.inf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.inf-b{background:var(--bg);border-radius:12px;padding:12px 14px}.inf-b ul{margin:6px 0 0;padding-left:18px}.inf-b li{margin:0 0 6px;font-size:14.5px}.inf-t{font:600 10.5px var(--ft);text-transform:uppercase;letter-spacing:.05em;border-radius:5px;padding:2px 6px}.inf-t.s{background:#372520;color:#F5F0EB}.inf-t.p{background:#E3CAE8;color:#372520}.inf-old{margin-top:10px}.inf-old summary{cursor:pointer;font-weight:600;font-size:14px}@media (max-width:700px){.inf-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.how .mk-sts{grid-column:1;grid-row:auto;flex-direction:column;gap:0}.how .mk-sts .st{flex:none;padding:8px 0}.how .mk-sts .num{font-size:32px;margin:0}.how .mk-sts>.small{padding:8px 0 0}.how .go{grid-column:1;grid-row:auto;justify-self:start}}
+.ev.mv{position:relative;padding-right:28px;cursor:grab}.ev.mv.drag{opacity:.4}.day.drop{outline:2px dashed var(--red);outline-offset:2px}
+.evck{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;border:1.6px solid currentColor;background:transparent;color:inherit;font:700 11px/1 var(--ft);display:grid;place-items:center;padding:0;cursor:pointer;opacity:.85}
+.evck:not(.on){color:transparent;border-color:currentColor}.ev .evck:not(.on){border-color:rgba(255,255,255,.85)}.ev.post .evck:not(.on),.ev.sto .evck:not(.on){border-color:#372520}
+.evck.on{background:var(--fg);border-color:var(--fg);color:#fff;opacity:1}
+.mk-pzbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}.mk-done.sm{margin:0;width:auto;padding:8px 14px;font-size:13px}
+.mk-mvto{font-size:13px;color:var(--soft);display:flex;align-items:center;gap:8px}.mk-mvto input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.mk-tipo2{display:inline-flex;align-self:flex-start;width:max-content;background:var(--tile);border-radius:99px;padding:3px;margin:0 0 10px}.mk-tipo2 button{border:0;background:transparent;font:600 14px var(--ft);color:var(--soft);padding:7px 18px;border-radius:99px;cursor:pointer}.mk-tipo2 button[aria-pressed="true"]{background:var(--fg);color:#fff}
+.mk-cuando{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:8px 0 0}.mk-cuando input{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
 </style></head><body>
 <header class="top" id="top">
  <div class="today-d" id="fecha"></div>
@@ -815,8 +823,8 @@ button.clara[data-open="clara"]{display:none!important}
  <div id="res"></div>
 </section>
 <section class="view" id="v-ideas" aria-label="Ideas">
- <div class="vh"><div><h1>Tu banco de <em>ideas</em></h1><p>Suelta aquí lo que se te ocurra. Marco las repasa al planificar tu semana y usa primero las que encajen.</p></div></div>
- <form class="mk-ideaf" id="fIdea"><textarea id="idIn" placeholder="Escribe tu idea, o dale a Dictar" aria-label="Tu idea"></textarea><div id="idPar"></div><div class="mk-ideab"><button class="mk-b">Guardar idea</button><button type="button" class="mk-b soft" id="idMic" hidden><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button></div></form>
+ <div class="vh"><div><h1>Tu banco de <em>ideas</em></h1><p>Suelta aquí lo que se te ocurra. Si es una idea, Marco la usa al planificar tu semana. Si es una tarea, va a Preparar.</p></div></div>
+ <form class="mk-ideaf" id="fIdea"><div class="mk-tipo2" role="group" aria-label="Qué es"><button type="button" data-idtipo="idea" aria-pressed="true">Idea</button><button type="button" data-idtipo="tarea" aria-pressed="false">Tarea</button></div><textarea id="idIn" placeholder="Escribe tu idea, o dale a Dictar" aria-label="Tu idea o tarea"></textarea><label class="mk-cuando" id="idCuando" hidden>¿Para cuándo? <input type="date" id="idF"> <span class="small mute">(opcional)</span></label><div id="idPar"></div><div class="mk-ideab"><button class="mk-b" id="idGo">Guardar idea</button><button type="button" class="mk-b soft" id="idMic" hidden><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar</span></button></div></form>
  <div id="ideasL"></div>
 </section>
 </main>
@@ -862,16 +870,24 @@ const rCorreo=()=>{const el=$("#correoL"),ag=$("#agendaL");if(!el)return;const f
 /* calendario */
 let calV="sem",calOff=0;
 const lunesDe=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
-const evDia=f=>{const L=[],d=MRC.dias.find(x=>x.fecha===f),pub=MRC.chk["dia-"+f];
+const mkPub=f=>{if(MRC.chk["dia-"+f])return true;const d=MRC.dias.find(x=>x.fecha===f),P=(d&&d.piezas)||[];return P.length>0&&P.every((_,i)=>MRC.chk[`pz-${f}-${i}`])};
+const mkMover=async(f,i,g)=>{if(!g||g===f)return;const A=MRC.dias.find(x=>x.fecha===f);if(!A||!(A.piezas||[])[i])return;
+ const p=A.piezas[i],c={...MRC.chk},was=c[`pz-${f}-${i}`];const n=(A.piezas||[]).length;
+ for(let j=i;j<n;j++){delete c[`pz-${f}-${j}`];if(j>i&&MRC.chk[`pz-${f}-${j}`])c[`pz-${f}-${j-1}`]=true}
+ A.piezas=A.piezas.filter((_,j)=>j!==i);let B=MRC.dias.find(x=>x.fecha===g);
+ if(!B){B={fecha:g,piezas:[]};MRC.dias.push(B);MRC.dias.sort((a,b)=>a.fecha<b.fecha?-1:1)}
+ B.piezas=[...(B.piezas||[]),p];if(was)c[`pz-${g}-${B.piezas.length-1}`]=true;MRC.chk=c;
+ await mkSaveDia(A);await mkSaveDia(B);mkSaveChk();mkRender();toast(`Movida al ${mkDiaL(g)}`)};
+const evDia=f=>{const L=[],d=MRC.dias.find(x=>x.fecha===f),pub=mkPub(f);
  ((MRC.mes&&MRC.mes.hitos)||[]).filter(x=>x.fecha===f).forEach(x=>L.push({c:"lz",l:"Lanzamiento",t:x.txt}));
- if(d){const n=((d.stories||{}).items||[]).length;if(n)L.push({c:"sto"+(pub?" pub":""),l:"Stories",t:n+" stories"});(d.piezas||[]).forEach(p=>L.push({c:(/carrusel/i.test(p.tipo||"")?"car":/reel|v[ií]deo/i.test(p.tipo||"")?"reel":"post")+(pub?" pub":""),l:(pub?"✓ ":"")+(p.tipo||"Pieza"),t:p.gancho||""}))}
+ if(d){const n=((d.stories||{}).items||[]).length;if(n)L.push({c:"sto"+(pub?" pub":""),l:"Stories",t:n+" stories"});(d.piezas||[]).forEach((p,i)=>{const ok=pub||MRC.chk[`pz-${f}-${i}`];L.push({c:(/carrusel/i.test(p.tipo||"")?"car":/reel|v[ií]deo/i.test(p.tipo||"")?"reel":"post")+(ok?" pub":""),l:(ok?"✓ ":"")+(p.tipo||"Pieza"),t:p.gancho||"",pz:i,ok})})}
  MRC.emails.filter(m=>m.fecha===f).forEach(m=>L.push({c:"em",l:m.titulo||"Email",t:m.asunto||""}));
  if(MK_FECHAS[f])L.push({c:"vi",l:"Fecha",t:MK_FECHAS[f].split(" · ")[0]});return L};
 const rCal=()=>{const el=$("#cal");if(!el)return;$$("[data-cal]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cal===calV));const h=mkHoy();
  if(calV==="sem"){const L0=lunesDe(new Date());L0.setDate(L0.getDate()+calOff*7);const D=[...Array(7)].map((_,i)=>{const x=new Date(L0);x.setDate(L0.getDate()+i);return x});
   $("#calT").innerHTML=calOff===0?"Tu <em>semana</em>":calOff<0?"Semana <em>pasada</em>":"Semana <em>que viene</em>";
   $("#calS").textContent=`Del ${D[0].toLocaleDateString("es-ES",{day:"numeric",month:"long"})} al ${D[6].toLocaleDateString("es-ES",{day:"numeric",month:"long"})}. Toca un día para verlo entero.`;
-  el.innerHTML=`<div class="week">${D.map(x=>{const f=mkIso(x);return `<div class="day${f===h?" tdy":""}" data-dia="${f}" role="button" tabindex="0"><div class="dh"><span>${x.toLocaleDateString("es-ES",{weekday:"short"}).replace(".","")}</span><span class="num" style="font:400 20px var(--fn);color:var(--fg)">${x.getDate()}</span></div>${evDia(f).map(e=>`<div class="ev ${e.c}"><small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`).join("")}</div>`}).join("")}</div>`}
+  el.innerHTML=`<div class="week">${D.map(x=>{const f=mkIso(x);return `<div class="day${f===h?" tdy":""}" data-dia="${f}" role="button" tabindex="0"><div class="dh"><span>${x.toLocaleDateString("es-ES",{weekday:"short"}).replace(".","")}</span><span class="num" style="font:400 20px var(--fn);color:var(--fg)">${x.getDate()}</span></div>${evDia(f).map(e=>e.pz!=null?`<div class="ev ${e.c} mv" draggable="true" data-mv="${f}|${e.pz}"><button class="evck${e.ok?" on":""}" data-pzck="${f}|${e.pz}" aria-label="${e.ok?"Quitar publicada":"Marcar como publicada"}">✓</button><small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`:`<div class="ev ${e.c}"><small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`).join("")}</div>`}).join("")}</div><p class="mk-hint" style="margin-top:10px">Toca el círculo de una pieza para marcarla como publicada. Para cambiarla de día, arrástrala (en el móvil, ábrela y usa «Moverla a otro día»).</p>`}
  else{const b=new Date();b.setDate(1);b.setMonth(b.getMonth()+calOff);const mes=b.getMonth(),ini=lunesDe(b);
   $("#calT").innerHTML=`<em>${b.toLocaleDateString("es-ES",{month:"long"})}</em> ${b.getFullYear()}`;$("#calS").textContent="Toca un día para verlo entero.";
   const fase=f=>{const M=MRC.mes;if(!M)return"";const x=(M.fases||[]).find(z=>f>=z.desde&&f<=z.hasta);return x?{l:"ph-esp",p:"ph-cal",c:"ph-car"}[x.c]||"":""};
@@ -904,8 +920,8 @@ const MK_FECHAS={"2026-11-27":"Black Friday","2026-11-30":"Cyber Monday","2026-1
 const mkTag=p=>p&&(p.pilar||p.escalon)?`<span class="mk-pil">${esc(p.pilar||"")}${p.pilar&&p.escalon?" · ":""}${p.escalon?"escalón "+esc(p.escalon):""}</span>`:"";
 const mkMarcoBtn=(f,que)=>{const u=(MRC.ajustes||{}).marco_url;return u&&/^https:\/\/claude\.ai\//.test(u)?`<a class="mk-b mk-cm" href="${esc(u)}" target="_blank" rel="noopener" data-mkcm="${esc(f)}|${esc(que)}">Cambiar con Marco ↗</a>`:`<button class="mk-b mk-cm" data-mkcm="${esc(f)}|${esc(que)}">Cambiar con Marco</button>`};
 const mkPieza=(p,f,i)=>{
- const imgs=(p.imgs||[]).map(mkUrl).filter(Boolean),ek=`ed-${f}-${i}`;
- let h=`${mkTag(p)}<p class="mk-hook">"${esc(p.gancho||"")}"</p>`;
+ const imgs=(p.imgs||[]).map(mkUrl).filter(Boolean),ek=`ed-${f}-${i}`,ok=MRC.chk[`pz-${f}-${i}`];
+ let h=`<div class="mk-pzbar"><button class="mk-done sm${ok?" is":""}" data-mkchk="pz-${esc(f)}-${i}">${ok?"✓ Publicada · toca para deshacer":"Marcar como publicada"}</button><label class="mk-mvto">Moverla a otro día <input type="date" data-mvto="${esc(f)}|${i}" value="${esc(f)}"></label></div>${mkTag(p)}<p class="mk-hook">"${esc(p.gancho||"")}"</p>`;
  if(p.grabar||p.formato)h+=`<div class="mk-film">${p.grabar?`<b>Qué grabar:</b> ${esc(p.grabar)}<br>`:""}${p.formato?`<b>Formato:</b> ${esc(p.formato)}`:""}</div>`;
  if(imgs.length)h+=`<div class="mk-strip">${imgs.map((u,j)=>`<img src="${esc(u)}" alt="Diapositiva ${j+1}" loading="lazy">`).join("")}</div><div class="mk-acts"><button class="mk-b soft" data-mkdl="${esc(f)}|p${i}">Descargar ${imgs.length===1?"la imagen":"las "+imgs.length+" diapositivas"}</button></div>`;
  if(p.slides&&p.slides.length)h+=`<details class="mk-say" data-mko="sl-${esc(f)}-${i}"${mkOp(`sl-${f}-${i}`)}><summary>Texto de las diapositivas</summary>${p.slides.map((t,j)=>`<div class="mk-sl"><b>${j+1}</b>${esc(t)}</div>`).join("")}</details>`;
@@ -1000,7 +1016,7 @@ const rRes=()=>{const el=$("#res");if(!el)return;const h=mkHoy(),M=MRC.mes,R=MRC
  let lz="";if(M){const v=+R.ventas||0,lista=R.lista,max=obj.length?obj[obj.length-1]:Math.max(v,1),pc=x=>Math.min(100,x/max*100);
   const SEM=(MRC.res.semanas||{}).items||[],ult=SEM.filter(x=>x.apuntadas!=null).slice(-2),dif=ult.length===2?ult[1].apuntadas-ult[0].apuntadas:null;
   const fa=mkFaseHoy(),ini=fa?fa.desde:M.inicio,fin=fa?fa.hasta:M.fin,dd=[];for(let f=ini;f<=fin&&f<=h;f=mkMas(f,1))dd.push(f);
-  const pub=dd.filter(f=>MRC.chk["dia-"+f]),plan=dd.filter(f=>MRC.dias.some(x=>x.fecha===f));let racha=0;for(let i=dd.length-1;i>=0;i--){if(MRC.chk["dia-"+dd[i]])racha++;else if(dd[i]<h)break}
+  const pub=dd.filter(f=>mkPub(f)),plan=dd.filter(f=>MRC.dias.some(x=>x.fecha===f));let racha=0;for(let i=dd.length-1;i>=0;i--){if(mkPub(dd[i]))racha++;else if(dd[i]<h)break}
   const totF=fa?mkDias(fa.desde,fa.hasta)+1:dd.length;
   const steps=obj.map((o,j)=>`<div class="${v>=o?"ok":""}">${["Mínimo","Medio","Super"][j]||""} ${o}${v>=o?" ✓":` · faltan ${o-v}`}</div>`).join("");
   lz=`<h2 style="margin:0 0 12px">¿Está <em>funcionando</em>?</h2><div class="mk-pgs">
@@ -1092,6 +1108,7 @@ document.addEventListener("change",async e=>{const t=e.target;
 });
 document.addEventListener("submit",e=>{const f=e.target;
  if(f.id==="fIdea"){e.preventDefault();const i=$("#idIn"),v=i.value.trim();if(!v)return;if(!DB){toast("Abre La Consola en claude.ai para guardar");return}
+  if(mkIdTipo==="tarea"){const id="t"+Date.now(),fc=$("#idF").value||"";mkSave("marco_prep",id,{orden:999,grupo:"pasos",titulo:v,detalle:"",done:false,cuando:fc,tuya:true});i.value="";$("#idF").value="";toast(fc===mkHoy()?"Tarea guardada. La tienes en Preparar y en tu Hoy.":"Tarea guardada en Preparar.");return}
   const id="i"+Date.now();mkSave("ideas",id,{texto:v,creado:Date.now(),estado:"nueva"});i.value="";toast("Idea guardada. Marco la verá en la reunión semanal.")}
  if(f.id==="fPrep"){e.preventDefault();const i=$("#prIn"),v=i.value.trim();if(!v)return;const id="t"+Date.now();mkSave("marco_prep",id,{orden:999,grupo:"pasos",titulo:v,detalle:"",done:false,cuando:$("#prF").value||"",tuya:true});i.value=""}
 });
@@ -1122,7 +1139,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("#idMic");if(!b||
  MKDIC.start().catch(err=>{const r=(err&&(err.code||err.message))||"";toast(/not_granted/.test(r)?"Sin permiso para el micro: escribe la idea":"No se ha podido empezar a dictar")})});
 
 /* ---------- Calendario: el día se despliega debajo ---------- */
-let mkCalSel=null;
+let mkCalSel=null,mkDrag=null,mkIdTipo="idea";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-idtipo]");if(!b)return;mkIdTipo=b.dataset.idtipo;$$("[data-idtipo]").forEach(x=>x.setAttribute("aria-pressed",x===b));const t=mkIdTipo==="tarea";$("#idCuando").hidden=!t;$("#idGo").textContent=t?"Guardar tarea":"Guardar idea";$("#idIn").placeholder=t?"Escribe la tarea, o dale a Dictar":"Escribe tu idea, o dale a Dictar"});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pzck]");if(!b)return;e.stopImmediatePropagation();e.preventDefault();const[f,i]=b.dataset.pzck.split("|");mkToggle(`pz-${f}-${i}`)},true);
+document.addEventListener("change",e=>{const t=e.target.closest("[data-mvto]");if(!t)return;const[f,i]=t.dataset.mvto.split("|");if(t.value&&t.value!==f){mkMover(f,+i,t.value);if(mkCalSel===f)mkCalSel=t.value}});
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-mv]");if(!c)return;mkDrag=c.dataset.mv;c.classList.add("drag");try{e.dataTransfer.setData("text/plain",mkDrag);e.dataTransfer.effectAllowed="move"}catch{}});
+document.addEventListener("dragend",()=>{mkDrag=null;$$(".day.drop,.ev.drag").forEach(x=>x.classList.remove("drop","drag"))});
+document.addEventListener("dragover",e=>{if(!mkDrag)return;const d=e.target.closest&&e.target.closest("#cal .day[data-dia]");if(!d)return;e.preventDefault();$$(".day.drop").forEach(x=>x!==d&&x.classList.remove("drop"));d.classList.add("drop")});
+document.addEventListener("drop",e=>{if(!mkDrag)return;const d=e.target.closest&&e.target.closest("#cal .day[data-dia]");if(!d)return;e.preventDefault();const[f,i]=mkDrag.split("|");mkDrag=null;d.classList.remove("drop");mkMover(f,+i,d.dataset.dia)});
 const rMkCalDia=()=>{const el=$("#mkCalDia");if(!el)return;$$("#cal [data-dia]").forEach(c=>c.classList.toggle("mk-sel",c.dataset.dia===mkCalSel));
  if(!mkCalSel){el.innerHTML="";return}const f=mkCalSel,d=MRC.dias.find(x=>x.fecha===f),ex=[];
  if(MK_FECHAS[f])ex.push(MK_FECHAS[f]);((MRC.mes&&MRC.mes.hitos)||[]).filter(x=>x.fecha===f).forEach(x=>ex.push(x.txt+" (tu lanzamiento)"));
