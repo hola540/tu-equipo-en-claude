@@ -1,9 +1,0 @@
-{
- "nombre": "lunes",
- "stories": [
-  {"texto": "Llevo tres semanas probando algo que me ha devuelto *las mañanas*", "fondo": "principal", "palabra": "CALMA"},
-  {"texto": "¿Tú qué haces primero al despertar?", "fondo": "fondo", "toca": "Encuesta: El móvil / El café"},
-  {"texto": "¿Cuántas horas duermes de verdad?", "fondo": "fondo", "toca": "Deslizador"},
-  {"texto": "Mañana te cuento los resultados. Si quieres la guía, escríbeme", "fondo": "destacado", "toca": "Responde CALMA"}
- ]
-}
