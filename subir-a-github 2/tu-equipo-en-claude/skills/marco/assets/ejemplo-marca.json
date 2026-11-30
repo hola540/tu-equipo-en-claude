@@ -1,0 +1,11 @@
+{
+ "nombre": "Doce Minutos",
+ "usuario": "@doceminutos_",
+ "web": "doce-minutos.com",
+ "colores": {"principal": "#2F4A3A", "fondo": "#F6F1E9", "destacado": "#D9A441", "texto": "#22302A", "claro": "#FBF8F3"},
+ "titulos": {"familia": "Playfair Display", "peso": 700, "archivo": null, "archivo_cursiva": null},
+ "texto": {"familia": "Inter", "peso": 400, "archivo": null},
+ "estilo": {"alineacion": "izquierda", "mayusculas": false, "destacar": "subrayado", "usuario_visible": true},
+ "logo": null,
+ "carpetas_fuentes": ["fuentes"]
+}

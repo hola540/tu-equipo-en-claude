@@ -1,0 +1,27 @@
+/* Plantilla base. Marco la adapta a cada clienta: colores, letras y maqueta.
+   Tipografías: copia sus archivos a fuentes/ con estos nombres (o cambia las rutas). */
+@font-face{font-family:"Titulos";src:url("fuentes/titulos.woff2");font-weight:400 900}
+@font-face{font-family:"Texto";src:url("fuentes/texto.woff2");font-weight:400}
+@font-face{font-family:"Texto";src:url("fuentes/texto-negrita.woff2");font-weight:700}
+:root{
+  --principal:#372520; --fondo:#FBF8F3; --destacado:#F94834; --texto:#372520; --claro:#FFFFFF;
+  --titulos:"Titulos",Georgia,serif; --cuerpo:"Texto",system-ui,sans-serif;
+  --m:90px; --alin:left; --mayus:none;
+}
+*{box-sizing:border-box}
+.pieza{position:absolute;inset:0;background:var(--fondo);color:var(--texto);font-family:var(--cuerpo);display:flex;flex-direction:column;padding:var(--m);text-align:var(--alin)}
+.oscura{background:var(--principal);color:var(--claro)}
+.tit{font-family:var(--titulos);text-transform:var(--mayus);line-height:1.05;margin:0}
+.dest{font-style:normal;color:var(--destacado)}
+.oscura .dest{color:var(--destacado)}
+.ante{font:700 26px/1.2 var(--cuerpo);letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:28px}
+.sub{font-size:34px;line-height:1.3;margin-top:28px;opacity:.85}
+.pie{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:24px;opacity:.7;padding-top:24px}
+.logo{height:56px}
+.foto{width:100%;object-fit:cover;border-radius:18px}
+.num{font-family:var(--titulos);font-size:120px;line-height:1;color:var(--destacado);margin-bottom:18px}
+.palabra{font-family:var(--titulos);font-size:150px;line-height:1;color:var(--destacado);text-transform:uppercase;margin:24px 0}
+.cajatxt{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.ajusta{overflow:hidden;min-height:0}
+/* texto sobre vídeo: fondo transparente, banda para que se lea */
+.sobre{position:absolute;left:60px;right:60px;bottom:160px;background:var(--principal);color:var(--claro);padding:34px 40px;border-radius:22px;font-family:var(--titulos);font-size:58px;line-height:1.1;text-align:var(--alin);text-transform:var(--mayus)}
