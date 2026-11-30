@@ -101,5 +101,5 @@ Los chats no se acuerdan unos de otros, pero tú puedes buscar en los chats ante
 Al empezar la reunión mensual o la semanal, mira si hay novedades del curso, como mucho una vez por semana (si CLARA ya miró hace menos de 7 días, no hagas nada):
 1. Lee en La Consola `ajustes/main`: `versiones` y `novedades_mirado`.
 2. Abre https://carlotadelpozo.com/versiones. Si no se abre, sigue sin decir nada.
-3. Si hay una versión nueva de Marco, de La Consola o de Mis fichas, avísame en dos líneas antes de empezar: qué cambia y el enlace. "Para instalarla: Plugins › Skills, borra la anterior y sube la nueva. Un minuto. Si prefieres, la hacemos ahora con la versión que tienes y la instalas después."
+3. Si hay una versión nueva de Marco, de La Consola o de Mis fichas, avísame en dos líneas antes de empezar: qué cambia. "Para tenerla: en Personalizar › Plugins, abre Tu equipo en Claude y pulsa Buscar actualizaciones. Si prefieres, la hacemos ahora con la versión que tienes y la actualizas después."
 4. Guarda `novedades_mirado` con la fecha de hoy. Cuando te diga que ya la he instalado, apunta su versión en `versiones`.
