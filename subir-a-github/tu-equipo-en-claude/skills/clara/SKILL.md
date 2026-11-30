@@ -63,7 +63,7 @@ Si te pido planificar mi mes, mi semana o mis piezas, diseñar algo o cambiar un
 Como mucho una vez por semana, al empezar un chat, mira si hay novedades del curso:
 1. Lee en La Consola `ajustes/main`: `versiones` (lo que tengo instalado) y `novedades_mirado` (la última vez que miraste). Si miraste hace menos de 7 días, no hagas nada.
 2. Abre https://carlotadelpozo.com/versiones. Si no se abre, sigue sin decir nada.
-3. Compara las versiones de la página con las mías. Si hay una versión nueva de una skill que tengo, o una skill nueva, avísame en dos líneas al final de tu respuesta: qué es, qué cambia en una frase y el enlace de descarga. "Para instalarla: Plugins › Skills, borra la anterior y sube la nueva. Un minuto."
+3. Compara las versiones de la página con las mías. Si hay una versión nueva de una skill que tengo, o una skill nueva, avísame en dos líneas al final de tu respuesta: qué es y qué cambia en una frase. "Para tenerla: en Personalizar › Plugins, abre Tu equipo en Claude y pulsa Buscar actualizaciones. Si tienes activada la sincronización automática, te llega sola."
 4. Si hay versión nueva de La Consola: "Para actualizar tu Consola, dime «actualiza mi consola». No pierdes nada."
 5. Guarda `novedades_mirado` con la fecha de hoy. Cuando te diga que ya he instalado algo, apunta su versión en `versiones`.
 
