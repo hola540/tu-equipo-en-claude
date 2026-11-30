@@ -1,0 +1,14 @@
+{
+  "name": "tu-equipo-en-claude",
+  "owner": { "name": "Carlota del Pozo" },
+  "metadata": { "description": "CLARA, Marco y La Consola: tu equipo en Claude." },
+  "plugins": [
+    {
+      "name": "tu-equipo-en-claude",
+      "source": "./subir-a-github/tu-equipo-en-claude",
+      "description": "CLARA te conoce y te guía, Marco te planifica el contenido y La Consola lo reúne todo en un tablero.",
+      "version": "1.0.0",
+      "strict": false
+    }
+  ]
+}
