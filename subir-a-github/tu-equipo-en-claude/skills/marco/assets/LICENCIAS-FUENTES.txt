@@ -1,0 +1,4 @@
+Las tipografías de assets/fuentes-base y assets/fuentes-pagina son de Google Fonts
+(DM Sans, Cormorant Garamond, Lato, Playfair Display, Inter, Fredoka, Nunito, Anton,
+Libre Baskerville, Instrument Sans y Caveat), con licencia SIL Open Font License 1.1,
+que permite usarlas y redistribuirlas. Descargadas de Fontsource (subconjunto latino).
