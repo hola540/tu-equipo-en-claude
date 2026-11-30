@@ -11,7 +11,7 @@
       "name": "tu-equipo-en-claude",
       "source": "./subir-a-github/tu-equipo-en-claude",
       "description": "CLARA te conoce y te guía, Marco te planifica el contenido y La Consola lo reúne todo en un tablero.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "strict": false
     }
   ]
