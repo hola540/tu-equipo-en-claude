@@ -108,6 +108,8 @@ Cuando en la reunión semanal te dé sus números, apúntalos aquí. Los número
 ## Lo que lee cualquiera
 
 - `marco_estado/checks`: lo que ella ha marcado. `dia-AAAA-MM-DD: true` = publicó ese día. `st-AAAA-MM-DD-n: true` = subió la story n. `pz-AAAA-MM-DD-n: true` = publicó la pieza n de ese día (empieza en 0). Un día cuenta como publicado si tiene `dia-…` o si todas sus piezas tienen `pz-…`. Ella puede mover piezas de un día a otro desde la Consola: lee siempre `marco_dias` antes de dar por hecho en qué día está cada pieza.
+- `resultados/diario`: los números de Instagram de los últimos 7 días, que CLARA actualiza cada mañana (`fecha`, `inicio`, `fin`, `alcance`, `seguidoras`, `visitas`, `clics` y `antes` con los mismos números de los 7 días anteriores). «Cómo vas» los usa cuando son más recientes que la última fila de `resultados/semanas`.
+- En `marco_prep`, el `detalle` se ve al tocar «Ver qué hacer». Si es largo, sale el botón Copiar. Si empieza con una línea acabada en dos puntos y una línea en blanco, Copiar copia solo lo que va después.
 - `marco_prep` también recibe las tareas que ella apunta desde la bombilla (con `tuya: true` y, si la puso, `cuando`).
 - `tareas/ID`: sus tareas `{ texto, creada, hecha }`. `hecha` es la fecha en que la marcó o null.
 

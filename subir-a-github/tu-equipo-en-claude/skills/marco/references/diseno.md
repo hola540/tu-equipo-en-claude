@@ -112,4 +112,4 @@ Si `scripts/plantillas.py` dice que no hay navegador, prueba `pip install playwr
 
 ## 9 · Entrega
 
-Las imágenes de tamaño completo van en `/mnt/user-data/outputs/semana-[n]/`, una carpeta por carrusel y por día de stories, numeradas en el orden de subida. Comprime la carpeta de la semana en un zip y entrégalo junto a la página.
+Las imágenes de tamaño completo van en `/mnt/user-data/outputs/semana-[n]/`, una carpeta por carrusel y por día de stories, numeradas en el orden de subida. Súbelas también a La Consola, cada una en su pieza (`imgs`) y en sus stories (`stories.imgs`), como dice `consola.md`: es ahí donde ella las va a buscar. El zip es solo una copia por si lo quiere todo de golpe.

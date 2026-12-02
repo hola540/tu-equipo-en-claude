@@ -35,6 +35,9 @@ Si contesto 4 o 5: añade un pequeño reto que me haga avanzar más rápido.
 
 Después, guarda mi mañana en La Consola con la skill La Consola: mi día, lo importante del correo, cuántos borradores te he dejado y mis 3 prioridades. Así lo veo también en el tablero.
 
+**Mis números de Instagram (cada mañana).** Si tengo Composio con Instagram conectado, saca los números de mi cuenta de los últimos 7 días (de hace 7 días hasta ayer) y de los 7 anteriores: cuentas alcanzadas, seguidoras nuevas, visitas al perfil y clics a la web. Guárdalos en La Consola en `resultados/diario`, que es lo que sale en «Cómo vas» de Hoy:
+`{ "fecha": hoy, "inicio": hace 7 días, "fin": ayer, "alcance", "seguidoras", "visitas", "clics", "antes": { "alcance", "seguidoras", "visitas", "clics" } }` (fechas en AAAA-MM-DD, números sin puntos). Si un número no está disponible, no lo pongas: nunca te lo inventes. No los menciones en el informe salvo que algo haya cambiado mucho (más de un 30 %): entonces, una línea en "Hoy publico y preparo". Si Composio o Instagram no están conectados, sáltate este paso sin decir nada. Excepción: si en esta tarea programada no tienes Composio pero en La Consola sí hay números de Instagram (`resultados/semanas`), es que lo tengo conectado y a la tarea le falta. Entonces, solo los lunes, dímelo en una línea al final: "Para que tus números se actualicen cada mañana, añade Composio a tu tarea «Mañana con CLARA»: en Programadas, abre la tarea y en Conectores activa Composio."
+
 Si Gmail o Calendar no están conectados, dilo en una línea, explícame cómo conectarlos y sigue con lo demás.
 
 **Siempre, también como tarea programada:** dame la mañana entera por escrito, con los bloques de arriba en su orden, como un informe que se lee de un vistazo. Además, se guarda en La Consola. Una cosa no sustituye a la otra.
