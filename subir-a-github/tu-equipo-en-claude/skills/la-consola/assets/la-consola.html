@@ -650,6 +650,7 @@ dialog.lado .bub{max-width:100%}
 .mk-rs{display:flex;flex-direction:column;gap:5px;min-width:0;align-items:flex-start}
 .mk-rk{font:700 12px var(--ft);padding:3px 10px;border-radius:99px;background:var(--lila2);color:var(--acc);white-space:nowrap}
 .mk-row>summary .t{color:var(--fg)}
+.mk-nov{margin:0 0 16px;border:2px solid var(--lila,#E3CAE8)}.mk-nov ul{margin:0 0 14px;padding-left:20px}.mk-nov li{margin:0 0 6px}.mk-nov h3{font-size:26px}
 .mk-rs{width:100%}.mk-rs .t{max-width:100%;white-space:normal!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.mk-row[open] .mk-rs .t{display:block}
 .mk-pr.corto{padding:10px 14px;margin-bottom:8px;box-shadow:none;background:var(--tile)}.mk-pr.corto.urg{background:#FFE2DC;box-shadow:inset 4px 0 0 var(--red)}.mk-pr.corto.urg .t{color:var(--red-ink)}.mk-pr.corto.sem{background:#F1E2F4;box-shadow:inset 4px 0 0 #CFA6D6}
 .mk-pr.corto .t{font-weight:500;font-size:14.5px}
@@ -906,6 +907,7 @@ const rCal=()=>{const el=$("#cal");if(!el)return;$$("[data-cal]").forEach(b=>b.s
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b){calV=b.dataset.cal;calOff=0;rCal()}if(e.target.closest("#cPrev")){calOff--;rCal()}if(e.target.closest("#cNext")){calOff++;rCal()}if(e.target.closest("#cHoy")){calOff=0;rCal()}});
 
 /* ===== MARCO: lo que Marco escribe en la base de datos, leído y editable aquí ===== */
+const LC_VER="1.1.3",LC_NOV=["Marca como hecho cada pieza, tus stories y tus emails con el círculo de la semana.","Cambia de día una pieza, unas stories o un email arrastrándolo. En el móvil, desde el día.","La bombilla guarda ideas y también tareas, con su fecha.","Cada tarea tiene «Ver qué hacer», con lo que te dice Marco y un botón para copiarlo.","Los diseños de Marco se ven y se descargan desde el día.","«Cómo vas» se actualiza cada mañana con los últimos 7 días."];
 var MRC={perfil:{},dias:[],prep:[],emails:[],sem:null,mes:null,chk:{},ideas:[],res:{}},mkOpenSet=new Set(),resVista="sem";
 const mkHoy=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const mkIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
@@ -915,6 +917,7 @@ const mkDias=(a,b)=>Math.round((mkD(b)-mkD(a))/864e5);
 const mkDia=f=>{const s=mkD(f).toLocaleDateString("es-ES",{weekday:"short",day:"numeric"}).replace(".","");return s.charAt(0).toUpperCase()+s.slice(1)};
 const mkDiaL=f=>mkD(f).toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
 const mkUrl=u=>typeof u==="string"&&(u.startsWith("https://")||u.startsWith("/_blob/")||u.startsWith("data:image/jpeg;base64,"))?u:"";
+document.addEventListener("click",e=>{if(!e.target.closest("#mkNovOk"))return;MRC.ajustes={...(MRC.ajustes||{}),consola_vista:LC_VER};mkSave("ajustes","main",MRC.ajustes);mkRender()});
 const mkSave=async(col,id,data)=>{if(!DB)return;try{await DB.collection(col).doc(id).set(data)}catch{toast("No se ha podido guardar")}};
 const mkSaveChk=()=>mkSave("marco_estado","checks",MRC.chk);
 const mkToggle=k=>{const c={...MRC.chk};if(c[k])delete c[k];else c[k]=true;MRC.chk=c;mkSaveChk();mkRender()};
@@ -968,7 +971,8 @@ const rMkTop=()=>{const el=$("#mkTop");if(!el)return;const M=MRC.mes,h=mkHoy();
  const IU=((MRC.res.informes||{}).items||[]).slice().sort((p,q)=>(p.fecha||"")<(q.fecha||"")?1:-1).find(x=>(x.piezas||[]).length),IS=k=>(IU.piezas||[]).reduce((t,x)=>t+(+x[k]||0),0);
  const st=(n,t,d="")=>`<div class="st"><span class="num">${n}</span><span>${t}</span>${d}</div>`,fm=n=>Number(n).toLocaleString("es-ES");
  const b=`<button class="how" data-go="resultados" aria-label="Cómo vas: abrir resultados"><h3>Cómo <em>vas</em></h3><div class="mk-sts">${obj.length?st(R.ventas||0,`ventas de ${obj[0]} (mínimo)`):""}${R.lista!=null?st(R.lista,"en la lista"):""}${SC?[["alcance","cuentas alcanzadas"],["seguidoras","seguidoras nuevas"],["visitas","visitas al perfil"],["clics","clics a tu web"]].filter(([k])=>SC[k]!=null).map(([k,t])=>st(fm(SC[k]),t,dl(k))).join("")+`<div class="small mute">${useD?`Últimos 7 días (del ${mkD(SC.inicio).getDate()} al ${esc(mkD(SC.fin||SC.inicio).toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".",""))}), ${SC.fecha===h?"actualizado hoy":`actualizado el ${mkD(SC.fecha).getDate()}`}`:`Semana del ${mkD(SC.inicio).getDate()} al ${esc(mkD(SC.fin||SC.inicio).toLocaleDateString("es-ES",{day:"numeric",month:"short"}).replace(".",""))}`}, de tu Instagram</div>`:com||vis?st(com||"·",com?"comentan la palabra (7 días)":"comentarios")+(vis?st(vis,"visualizaciones (7 días)"):""):IU?st(IS("vis").toLocaleString("es-ES"),"visualizaciones")+st(IS("alcance").toLocaleString("es-ES"),"cuentas alcanzadas")+st(IS("com"),"comentarios")+`<div class="small mute">Semana del ${esc(IU.semana||"")}, del informe de Marco</div>`:st("·","sin números de esta semana")}</div><span class="lnk go">Ver resultados ›</span></button>`;
- el.innerHTML=`<div class="mk-top">${a}${b}</div>`};
+ const AJ=MRC.ajustes,nov=AJ&&AJ.consola_vista!==LC_VER&&(MRC.dias.length||AJ.marco_url)?`<div class="mk-card mk-nov"><p class="hand" style="margin:0 0 2px">versión ${LC_VER}</p><h3 style="margin:0 0 10px">Tu Consola se ha <em>actualizado</em></h3><ul>${LC_NOV.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><button class="mk-b" id="mkNovOk">Entendido</button></div>`:"";
+ el.innerHTML=nov+`<div class="mk-top">${a}${b}</div>`};
 const rMkHoy=()=>{const el=$("#mkHoy");if(!el)return;const d=MRC.dias.find(x=>x.fecha===mkHoy());
  el.innerHTML=d?mkDiaFilas(d,"h"):`<p class="small mute" style="margin:0">${MRC.dias.length?"Hoy no publicas nada. Descansa o adelanta algo de Preparar.":"Aún no hay semana. Abre tu chat de Marco y dile «planifica mi semana»."}</p>`};
 const mkUrg=x=>!x.done&&(x.urgente||(x.cuando&&x.cuando.length===10&&x.cuando<=mkHoy()));

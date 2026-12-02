@@ -2,6 +2,8 @@
 
 Cuando escriba "antes del café", o cuando se lance como tarea programada, usa mis fichas y La Consola y dame en este orden:
 
+**Antes de nada, mi Consola al día.** Compara la versión de la plantilla de la skill La Consola (`LC_VER` en `assets/la-consola.html`) con la que tengo instalada (`ajustes/main` → `versiones` → `la-consola`). Si no coinciden o no está apuntada, actualízala tú, sin preguntarme, como dice «Actualizar La Consola» en la skill La Consola: mismo artifact, mis datos no se tocan. Al abrirla veré qué hay de nuevo. En el informe, una sola línea al final: "He actualizado tu Consola a la versión X." Si no puedes, sigue sin decir nada.
+
 ### 1. MI DÍA
 Mira mi Google Calendar de hoy: citas con hora, huecos libres y lo que no se toca. Si algo choca con lo que no se toca, avísame.
 

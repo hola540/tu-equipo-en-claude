@@ -1,7 +1,7 @@
 ---
 name: la-consola
 description: Instala, encuentra y rellena La Consola, mi tablero de negocio (Hoy, Calendario, Preparar, Emails, Resultados, Ideas y mi perfil). En ella viven también mis fichas. Úsala cuando diga "instala mi consola" y siempre que haya que guardar algo en ella o actualizarla.
-version: 1.0.0
+version: 1.1.3
 ---
 
 # La Consola
@@ -62,8 +62,11 @@ Si en una conversación cambia algo de mis fichas (una oferta, un precio, un pat
 
 ## Actualizar La Consola
 
+La versión de la plantilla de esta skill es la que pone `LC_VER` en `assets/la-consola.html` (ahora, 1.1.3). La que tengo instalada está en `ajustes/main` → `versiones` → `la-consola`. Si no coinciden, hay que actualizar.
+
+
 Cuando diga "actualiza mi consola" (o CLARA o Marco me hayan avisado de una versión nueva y la haya instalado):
 1. Encuentra mi Consola (ver "Antes de nada").
 2. Publica sobre ese mismo artifact una versión nueva con el archivo `assets/la-consola.html` de esta skill. Mismo artifact, no uno nuevo: así conserva todos mis datos.
 3. Si esta versión de la skill necesita capacidades nuevas, declárelas antes de publicar.
-4. Apunta en `ajustes/main` → `versiones` la versión de La Consola (la de esta skill) y dime en una línea qué hay de nuevo.
+4. Apunta en `ajustes/main` → `versiones` → `la-consola` la versión de la plantilla (`LC_VER`), sin borrar lo demás de `ajustes/main`. La propia Consola le enseña las novedades la primera vez que la abre, así que tú solo dime en una línea que está actualizada.

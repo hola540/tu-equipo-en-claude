@@ -17,7 +17,7 @@ Habla con Carlota en castellano, frases cortas, sin tecnicismos.
 3. **Antes de subir, enséñale a Carlota qué cambia y espera su sí.** Lo que llega a `main` les llega a todas las clientas.
 4. Sube a `main` con un mensaje de commit en castellano que diga qué cambia.
 5. Dile a Carlota que lo compruebe en su cuenta de prueba (Plugins › Tu equipo en claude › Versión).
-6. Si cambia el diseño de La Consola (`skills/la-consola/assets/la-consola.html`), recuérdale que cada clienta tiene que decirle a CLARA «actualiza mi consola».
+6. Si cambia el diseño de La Consola (`skills/la-consola/assets/la-consola.html`), pon en `LC_VER` (dentro del archivo) el mismo número que en `version`, y cambia `LC_NOV` por las novedades que verá la clienta (frases cortas, en su idioma). Sube también `version` en `skills/la-consola/SKILL.md`. Con eso, CLARA se la actualiza sola a cada clienta en su mañana y la Consola le enseña las novedades. Tu propia Consola la publica Claude directamente.
 
 ## Lo que no se toca sin preguntar
 
