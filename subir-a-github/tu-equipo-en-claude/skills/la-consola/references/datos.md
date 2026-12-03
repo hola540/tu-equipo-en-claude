@@ -70,6 +70,16 @@ Fechas siempre en formato `AAAA-MM-DD`. Textos en castellano, con la voz de la c
 - `hitos`: los momentos clave del mes (como mucho 5). Alterna `lado` "up" y "dn" para que no se pisen.
 - `ventas_obj`: mínimo, medio y super del objetivo. En meses sin venta, quítalo.
 
+### `marco_ano/AAAA-MM` · el año, un documento por mes
+```json
+{ "tipo": "soft", "semanas": ["regalo","regalo","lista","carrito"], "nota": "Taller de marca", "quien": "marco" }
+```
+- `tipo`: "soft" (soft launch), "largo" (lanzamiento largo), "captar", "servicios", "contenido", "sembrar" o "" (sin planificar).
+- `semanas`: cuatro, una por semana del mes. Cada una: "regalo", "lista", "carrito", "sesion", "contenido", "suave" (sembrar o descanso) o "".
+- Un lanzamiento largo ocupa varios meses seguidos: por ejemplo, un mes `largo` con cuatro "regalo" y el siguiente `largo` con "lista", "lista", "lista", "carrito".
+- `nota`: qué lanza o qué toca ese mes, en pocas palabras.
+- `quien`: "marco" si lo escribe Marco. Si ella lo cambia desde La Consola pasa a "yo": entonces no lo sobrescribas sin preguntarle.
+
 ### `ideas/ID` · el banco de ideas
 Lo llena ella con el botón de la bombilla. En la reunión semanal, léelo, dile qué ideas encajan este mes y, si usas una, ponle `estado: "usada"` y `marco: "la usé el jueves 3"`. No borres ideas.
 

@@ -651,7 +651,23 @@ dialog.lado .bub{max-width:100%}
 .mk-rk{font:700 12px var(--ft);padding:3px 10px;border-radius:99px;background:var(--lila2);color:var(--acc);white-space:nowrap}
 .mk-row>summary .t{color:var(--fg)}
 .mk-nov{margin:0 0 16px;border:2px solid var(--lila,#E3CAE8)}.mk-nov ul{margin:0 0 14px;padding-left:20px}.mk-nov li{margin:0 0 6px}.mk-nov h3{font-size:26px}
+/* año */
+.ylg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:var(--soft);margin:0 0 14px}.ylg i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.ym{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.ym.now{outline:2px solid var(--acc)}
+.ym .yh{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ym .yh b{font:400 20px/1 var(--fn);text-transform:capitalize;letter-spacing:.01em}
+.yq{font-size:11px;font-weight:600;color:var(--soft);background:var(--lila2);padding:2px 8px;border-radius:99px}
+.ysel{width:100%;font:600 13.5px var(--ft);color:var(--fg);background:var(--tile);border:0;border-radius:9px;padding:8px 8px;min-height:36px}
+.yw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.yw button{height:38px;border-radius:8px;border:0;cursor:pointer}
+.yw button:focus-visible,.ysel:focus-visible,.ynota:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.ys-regalo{background:var(--lila)}.ys-lista{background:#D7B99A}.ys-carrito{background:var(--red)}.ys-sesion{background:var(--card);box-shadow:inset 0 0 0 2px var(--fg)}.ys-contenido{background:var(--beige)}.ys-suave{background:repeating-linear-gradient(45deg,var(--lila2) 0 4px,var(--card) 4px 8px);box-shadow:inset 0 0 0 1px var(--line)}.ys-x{background:var(--tile);box-shadow:inset 0 0 0 1px var(--line)}
+.ynota{width:100%;font:15px var(--ft);border:0;border-bottom:1px solid var(--line);background:transparent;padding:6px 2px;color:var(--fg)}
+.ycnt{display:flex;align-items:baseline;gap:12px;margin:22px 0 4px}.ycnt b{font:400 56px/1 var(--fn);color:var(--red)}.ycnt span{font-size:16px}
 .mk-rs{width:100%}.mk-rs .t{max-width:100%;white-space:normal!important;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}.mk-row[open] .mk-rs .t{display:block}
+details.mk-row{display:block}
 .mk-pr.corto{padding:10px 14px;margin-bottom:8px;box-shadow:none;background:var(--tile)}.mk-pr.corto.urg{background:#FFE2DC;box-shadow:inset 4px 0 0 var(--red)}.mk-pr.corto.urg .t{color:var(--red-ink)}.mk-pr.corto.sem{background:#F1E2F4;box-shadow:inset 4px 0 0 #CFA6D6}
 .mk-pr.corto .t{font-weight:500;font-size:14.5px}
 .mk-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
@@ -806,7 +822,7 @@ button.clara[data-open="clara"]{display:none!important}
 </section>
 <section class="view" id="v-calendario" aria-label="Calendario">
  <div class="vh"><div><h1 id="calT">Tu <em>semana</em></h1><p id="calS"></p></div></div>
- <div class="cbar"><div class="seg" role="group" aria-label="Vista"><button data-cal="sem" aria-pressed="true">Semana</button><button data-cal="mes" aria-pressed="false">Mes</button></div><span style="flex:1"></span>
+ <div class="cbar"><div class="seg" role="group" aria-label="Vista"><button data-cal="sem" aria-pressed="true">Semana</button><button data-cal="mes" aria-pressed="false">Mes</button><button data-cal="ano" aria-pressed="false">Año</button></div><span style="flex:1"></span>
   <button class="mk-b soft" id="cPrev" aria-label="Anterior">‹</button><button class="mk-b soft" id="cHoy">Hoy</button><button class="mk-b soft" id="cNext" aria-label="Siguiente">›</button></div>
  <div id="cal"></div>
  <div class="cleg"><span><i style="background:#F94834"></i>Reel</span><span><i style="background:#372520"></i>Carrusel</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.5px #372520"></i>Publicación</span><span><i style="background:#E3CAE8"></i>Stories</span><span><i style="background:#D7B99A"></i>Email</span><span><i style="background:#fff;box-shadow:inset 0 0 0 2px #F94834"></i>Lanzamiento</span><span><i style="background:#cfc8c3"></i>Fecha señalada</span></div>
@@ -891,8 +907,9 @@ const evDia=f=>{const L=[],d=MRC.dias.find(x=>x.fecha===f),pub=mkPub(f);
  if(d){const n=((d.stories||{}).items||[]).length;if(n){const so=d.stories.items.every((x,j)=>MRC.chk[`st-${f}-${j}`]);L.push({c:"sto"+(so?" pub":""),l:(so?"✓ ":"")+"Stories",t:n+" stories",mv:"st|"+f,ck:"st|"+f,ok:so})}(d.piezas||[]).forEach((p,i)=>{const ok=pub||MRC.chk[`pz-${f}-${i}`];L.push({c:(/carrusel/i.test(p.tipo||"")?"car":/reel|v[ií]deo/i.test(p.tipo||"")?"reel":"post")+(ok?" pub":""),l:(ok?"✓ ":"")+(p.tipo||"Pieza"),t:p.gancho||"",pz:i,ok})})}
  MRC.emails.filter(m=>m.fecha===f).forEach(m=>{const ok=!!(m.programado||m.auto);L.push({c:"em"+(ok?" pub":""),l:(ok?"✓ ":"")+(m.titulo||"Email"),t:m.asunto||"",mv:"em|"+m.id,ck:"em|"+m.id,ok})});
  if(MK_FECHAS[f])L.push({c:"vi",l:"Fecha",t:MK_FECHAS[f].split(" · ")[0]});return L};
-const rCal=()=>{const el=$("#cal");if(!el)return;$$("[data-cal]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cal===calV));const h=mkHoy();
- if(calV==="sem"){const L0=lunesDe(new Date());L0.setDate(L0.getDate()+calOff*7);const D=[...Array(7)].map((_,i)=>{const x=new Date(L0);x.setDate(L0.getDate()+i);return x});
+const rCal=()=>{const el=$("#cal");if(!el)return;$$("[data-cal]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cal===calV));const h=mkHoy();const cl=$(".cleg");if(cl)cl.hidden=calV==="ano";
+ if(calV==="ano"){mkCalSel=null;rAno(el)}
+ else if(calV==="sem"){const L0=lunesDe(new Date());L0.setDate(L0.getDate()+calOff*7);const D=[...Array(7)].map((_,i)=>{const x=new Date(L0);x.setDate(L0.getDate()+i);return x});
   $("#calT").innerHTML=calOff===0?"Tu <em>semana</em>":calOff<0?"Semana <em>pasada</em>":"Semana <em>que viene</em>";
   $("#calS").textContent=`Del ${D[0].toLocaleDateString("es-ES",{day:"numeric",month:"long"})} al ${D[6].toLocaleDateString("es-ES",{day:"numeric",month:"long"})}. Toca un día para verlo entero.`;
   el.innerHTML=`<div class="week">${D.map(x=>{const f=mkIso(x);return `<div class="day${f===h?" tdy":""}" data-dia="${f}" role="button" tabindex="0"><div class="dh"><span>${x.toLocaleDateString("es-ES",{weekday:"short"}).replace(".","")}</span><span class="num" style="font:400 20px var(--fn);color:var(--fg)">${x.getDate()}</span></div>${evDia(f).map(e=>e.pz!=null?`<div class="ev ${e.c} mv" draggable="true" data-mv="pz|${f}|${e.pz}"><button class="evck${e.ok?" on":""}" data-pzck="${f}|${e.pz}" aria-label="${e.ok?"Quitar publicada":"Marcar como publicada"}">✓</button><small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`:e.mv?`<div class="ev ${e.c} mv" draggable="true" data-mv="${e.mv}">${e.ck?`<button class="evck${e.ok?" on":""}" data-pzck="${esc(e.ck)}" aria-label="${e.ok?"Quitar hecho":"Marcar como hecho"}">✓</button>`:""}<small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`:`<div class="ev ${e.c}"><small style="display:block;font-weight:600;font-size:11px">${esc(e.l)}</small>${esc(e.t)}</div>`).join("")}</div>`}).join("")}</div><p class="mk-hint" style="margin-top:10px">Toca el círculo de una pieza, unas stories o un email para marcarlo como hecho. Para cambiar de día una pieza, unas stories o un email, arrástralo (en el móvil, abre el día y usa «Moverla a otro día»).</p>`}
@@ -907,8 +924,21 @@ const rCal=()=>{const el=$("#cal");if(!el)return;$$("[data-cal]").forEach(b=>b.s
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b){calV=b.dataset.cal;calOff=0;rCal()}if(e.target.closest("#cPrev")){calOff--;rCal()}if(e.target.closest("#cNext")){calOff++;rCal()}if(e.target.closest("#cHoy")){calOff=0;rCal()}});
 
 /* ===== MARCO: lo que Marco escribe en la base de datos, leído y editable aquí ===== */
-const LC_VER="1.1.3",LC_NOV=["Marca como hecho cada pieza, tus stories y tus emails con el círculo de la semana.","Cambia de día una pieza, unas stories o un email arrastrándolo. En el móvil, desde el día.","La bombilla guarda ideas y también tareas, con su fecha.","Cada tarea tiene «Ver qué hacer», con lo que te dice Marco y un botón para copiarlo.","Los diseños de Marco se ven y se descargan desde el día.","«Cómo vas» se actualiza cada mañana con los últimos 7 días."];
-var MRC={perfil:{},dias:[],prep:[],emails:[],sem:null,mes:null,chk:{},ideas:[],res:{}},mkOpenSet=new Set(),resVista="sem";
+const LC_VER="1.2.0",LC_NOV=["Nueva vista Año en Calendario: elige qué tipo de mes es cada mes y pinta sus cuatro semanas.","Marco pinta en tu año el mes que decidís en la reunión mensual.","Abajo ves cuántos lanzamientos llevas en el año.","Al abrir una pieza en Hoy, el texto ya no se monta.","Marca como hecho cada pieza, tus stories y tus emails con el círculo de la semana.","Cada tarea tiene «Ver qué hacer», con lo que te dice Marco y un botón para copiarlo."];
+/* año: un documento por mes en marco_ano/AAAA-MM. Marco pinta el mes en la reunión mensual; ella pinta el resto */
+const ANO_T={"":{n:"Sin planificar",w:[]},soft:{n:"Soft launch",w:["regalo","regalo","lista","carrito"]},largo:{n:"Lanzamiento largo",w:["regalo","regalo","regalo","regalo"]},captar:{n:"Captar",w:["regalo","regalo","regalo","regalo"]},servicios:{n:"Vender servicios",w:["regalo","sesion","regalo","sesion"]},contenido:{n:"Contenido con sentido",w:["contenido","contenido","contenido","contenido"]},sembrar:{n:"Sembrar",w:["suave","suave","suave","suave"]}};
+const ANO_S={regalo:"Regalo",lista:"Lista de espera",carrito:"Carrito abierto",sesion:"Reservar sesión",contenido:"Contenido",suave:"Sembrar o descanso","":"Sin planificar"};
+const ANO_O=["regalo","lista","carrito","sesion","contenido","suave",""];
+const anoSem=m=>m&&Array.isArray(m.semanas)&&m.semanas.length?m.semanas:((ANO_T[(m&&m.tipo)||""]||ANO_T[""]).w.length?(ANO_T[(m&&m.tipo)||""]).w:["","","",""]);
+const rAno=el=>{const Y=new Date().getFullYear()+calOff,A=MRC.ano||{},hm=mkHoy().slice(0,7);let n=0;
+ $("#calT").innerHTML=`Tu <em>año</em> ${Y}`;$("#calS").textContent="Elige el tipo de cada mes y toca una semana para cambiarla. Marco pinta cada mes cuando hacéis la reunión mensual.";
+ const C=[...Array(12)].map((_,i)=>{const id=`${Y}-${String(i+1).padStart(2,"0")}`,m=A[id]||{},w=anoSem(m),nom=new Date(Y,i,1).toLocaleDateString("es-ES",{month:"long"});if(w.includes("carrito"))n++;
+  return `<div class="ym${id===hm?" now":""}"><div class="yh"><b>${esc(nom)}</b>${m.quien==="marco"?`<span class="yq">Marco</span>`:""}</div><select class="ysel" data-anot="${id}" aria-label="Tipo de mes de ${esc(nom)}">${Object.entries(ANO_T).map(([k,t])=>`<option value="${k}"${(m.tipo||"")===k?" selected":""}>${t.n}</option>`).join("")}</select><div class="yw">${w.map((s,j)=>`<button type="button" class="ys-${s||"x"}" data-anow="${id}|${j}" title="Semana ${j+1}: ${ANO_S[s]||""}" aria-label="${esc(nom)}, semana ${j+1}: ${ANO_S[s]||""}. Tocar para cambiar"></button>`).join("")}</div><input class="ynota" data-anon="${id}" value="${esc(m.nota||"")}" placeholder="Qué lanzas" aria-label="Nota de ${esc(nom)}"></div>`}).join("");
+ el.innerHTML=`<div class="ylg">${ANO_O.slice(0,6).map(k=>`<span><i class="ys-${k}"></i>${ANO_S[k]}</span>`).join("")}</div><div class="yr">${C}</div><div class="ycnt"><b>${n}</b><span>${n===1?"lanzamiento":"lanzamientos"} en ${Y}</span></div><p class="mk-hint">¿Un lanzamiento largo? Pinta los meses seguidos: por ejemplo, uno entero de regalo y el siguiente con dos o tres semanas de lista de espera y una de carrito.</p>`};
+const anoSave=(id,patch)=>{if(!DB){toast("Abre La Consola en claude.ai para guardar");return}const{id:_x,...r}=(MRC.ano||{})[id]||{};const d={...r,...patch,quien:"yo",actualizado:Date.now()};MRC.ano={...(MRC.ano||{}),[id]:d};rCal();mkSave("marco_ano",id,d)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-anow]");if(!b)return;const[id,j]=b.dataset.anow.split("|"),w=anoSem((MRC.ano||{})[id]).slice();w[+j]=ANO_O[(ANO_O.indexOf(w[+j]||"")+1)%ANO_O.length];anoSave(id,{semanas:w});const nb=$(`[data-anow="${id}|${j}"]`);if(nb)nb.focus()});
+document.addEventListener("change",e=>{const t=e.target;if(t.matches("[data-anot]")){const k=t.value;anoSave(t.dataset.anot,{tipo:k,semanas:(ANO_T[k]||ANO_T[""]).w.slice()})}if(t.matches("[data-anon]"))anoSave(t.dataset.anon,{nota:t.value.trim()})});
+var MRC={ano:{},perfil:{},dias:[],prep:[],emails:[],sem:null,mes:null,chk:{},ideas:[],res:{}},mkOpenSet=new Set(),resVista="sem";
 const mkHoy=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const mkIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const mkD=f=>new Date(f+"T00:00:00");
@@ -931,7 +961,7 @@ const mkTag=p=>p&&(p.pilar||p.escalon)?`<span class="mk-pil">${esc(p.pilar||"")}
 const mkMarcoBtn=(f,que)=>{const u=(MRC.ajustes||{}).marco_url;return u&&/^https:\/\/claude\.ai\//.test(u)?`<a class="mk-b mk-cm" href="${esc(u)}" target="_blank" rel="noopener" data-mkcm="${esc(f)}|${esc(que)}">Cambiar con Marco ↗</a>`:`<button class="mk-b mk-cm" data-mkcm="${esc(f)}|${esc(que)}">Cambiar con Marco</button>`};
 const mkPieza=(p,f,i)=>{
  const imgs=(p.imgs||[]).map(mkUrl).filter(Boolean),ek=`ed-${f}-${i}`,ok=MRC.chk[`pz-${f}-${i}`];
- let h=`<div class="mk-pzbar"><button class="mk-done sm${ok?" is":""}" data-mkchk="pz-${esc(f)}-${i}">${ok?"✓ Publicada · toca para deshacer":"Marcar como publicada"}</button><label class="mk-mvto">Moverla a otro día <input type="date" data-mvto="${esc(f)}|${i}" value="${esc(f)}"></label></div>${mkTag(p)}<p class="mk-hook">"${esc(p.gancho||"")}"</p>`;
+ let h=`<div class="mk-pzbar"><button class="mk-done sm${ok?" is":""}" data-mkchk="pz-${esc(f)}-${i}">${ok?"✓ Publicada · toca para deshacer":"Marcar como publicada"}</button><label class="mk-mvto">Moverla a otro día <input type="date" data-mvto="${esc(f)}|${i}" value="${esc(f)}"></label></div>${mkTag(p)}<p class="mk-hook">"${esc(String(p.gancho||"").replace(/^["“«\s]+|["”»\s]+$/g,""))}"</p>`;
  if(p.grabar||p.formato)h+=`<div class="mk-film">${p.grabar?`<b>Qué grabar:</b> ${esc(p.grabar)}<br>`:""}${p.formato?`<b>Formato:</b> ${esc(p.formato)}`:""}</div>`;
  if(imgs.length)h+=`<div class="mk-strip">${imgs.map((u,j)=>`<img src="${esc(u)}" alt="Diapositiva ${j+1}" loading="lazy">`).join("")}</div><div class="mk-acts"><button class="mk-b soft" data-mkdl="${esc(f)}|p${i}">Descargar ${imgs.length===1?"la imagen":"las "+imgs.length+" diapositivas"}</button></div>`;
  if(p.slides&&p.slides.length)h+=`<details class="mk-say" data-mko="sl-${esc(f)}-${i}"${mkOp(`sl-${f}-${i}`)}><summary>Texto de las diapositivas</summary>${p.slides.map((t,j)=>`<div class="mk-sl"><b>${j+1}</b>${esc(t)}</div>`).join("")}</details>`;
@@ -1139,6 +1169,7 @@ const marcoConectar=db=>{
  L("resultados",x=>{const o={};x.forEach(({id,...r})=>o[id]=r);MRC.res=o});
  L("tareas",x=>{MRC.tareas=x});
  L("clara",x=>{const o={};x.forEach(({id,...r})=>o[id]=r);MRC.clara=o});
+ L("marco_ano",x=>{const o={};x.forEach(({id,...r})=>o[id]=r);MRC.ano=o});
  L("ajustes",x=>{const a=x.find(d=>d.id==="main");const{id,...r}=a||{};MRC.ajustes=r;const i=$("#ajMarco");if(i&&document.activeElement!==i)i.value=r.marco_url||""});
  L("perfil",x=>{const o={};x.forEach(({id,...r})=>o[id]=r);MRC.perfil=o;if(mkPerfSel)rPerfSheet()});
 };
@@ -1232,7 +1263,7 @@ use("db").then(db=>{if(!db){mkRender();$("#hoyNota").textContent="Abre La Consol
 {const TOUR={
  inicio:[[null,"Bienvenida a tu Consola","Aquí ves cada día qué toca, lo que publicas y cómo vas. Te enseño dónde está cada cosa en un minuto."],
  ['.nav [data-v="hoy"]',"Hoy","Tu foco, lo que publicas hoy, tu correo y tu agenda. Es lo que abrirás cada mañana.","hoy"],
- ['.nav [data-v="calendario"]',"Calendario","Tu semana y tu mes de contenido, día a día.","calendario"],
+ ['.nav [data-v="calendario"]',"Calendario","Tu semana, tu mes y tu año de contenido.","calendario"],
  ['.nav [data-v="preparar"]',"Preparar","Lo que hay que dejar listo antes de publicar, con su fecha.","preparar"],
  ['.nav [data-v="emails"]',"Emails","Los emails de la semana. Los escribe Marco y tú los copias.","emails"],
  ['.nav [data-v="resultados"]',"Resultados","Cómo va tu objetivo y qué te funciona en Instagram.","resultados"],
@@ -1240,7 +1271,7 @@ use("db").then(db=>{if(!db){mkRender();$("#hoyNota").textContent="Abre La Consol
  ['#bYo',"Tu perfil","Tus fichas: tu negocio, tu energía, tu voz y tu marca. Las hiciste con CLARA.","hoy"],
  ['#v-hoy .qbtn',"¿Dudas en una página?","Toca este ? en cualquier página y te la enseño por partes.","hoy"]],
  hoy:[['#foco',"Tu foco de hoy","Lo más importante del día y tus tareas. Puedes añadir las tuyas."],['#mkHoy',"Tu contenido de hoy","Lo que publicas hoy, con el texto listo para copiar. Márcalo cuando lo subas."],['#correoL',"Tu correo","Lo que CLARA ha visto en tu correo esta mañana."],['#agendaL',"Tu agenda","Lo que tienes hoy en tu calendario."]],
- calendario:[['.cbar',"Semana o mes","Cambia de vista y muévete entre semanas."],['#cal',"Tus días","Toca un día para ver sus piezas: stories, reels y carruseles."]],
+ calendario:[['.cbar',"Semana, mes o año","Cambia de vista y muévete entre semanas. En Año pintas tus lanzamientos de todo el año."],['#cal',"Tus días","Toca un día para ver sus piezas: stories, reels y carruseles."]],
  preparar:[['#mk-mes',"Tu mes","El objetivo del mes y en qué semana estás."],['#mk-prep',"Lo que hay que preparar","Cada cosa con su fecha. Márcala cuando esté lista."]],
  emails:[['#mk-emails',"Tus emails","Cada email con su día. Cópialo, prográmalo en tu herramienta de email y márcalo aquí."]],
  resultados:[['#res',"Tus resultados","Tu objetivo, tus números de la semana y qué piezas te han funcionado mejor."]],
@@ -1255,12 +1286,15 @@ const show=()=>{const st=L[i];if(!st){end();return}if(st[3]){const b=document.qu
  el.scrollIntoView({block:"center",behavior:"instant"});const r=el.getBoundingClientRect(),p=8,h=Math.min(r.height+2*p,vh*0.6);
  H.style.cssText="top:"+(r.top-p)+"px;left:"+(r.left-p)+"px;width:"+(r.width+2*p)+"px;height:"+h+"px";
  const below=r.top-p+h+12,ch=C.offsetHeight||180;C.style.top=(below+ch<vh?below:Math.max(16,r.top-p-ch-12))+"px";C.style.left=Math.min(Math.max(16,r.left),vw-cw-16)+"px"},st[3]?250:0)};
-const end=()=>{$t("tour").hidden=true;if(nm==="Tu Consola"){try{localStorage.setItem("lc-tour-1","1")}catch(e){}const b=document.querySelector('.nav [data-v="hoy"]');if(b)b.click()}};
+const end=()=>{$t("tour").hidden=true;if(nm==="Tu Consola"){try{localStorage.setItem("lc-tour-1","1")}catch(e){}try{if(typeof MRC!=="undefined"&&MRC.ajustes&&!MRC.ajustes.tour_visto){MRC.ajustes={...MRC.ajustes,tour_visto:true};mkSave("ajustes","main",MRC.ajustes)}}catch(e){}const b=document.querySelector('.nav [data-v="hoy"]');if(b)b.click()}};
 const start=(k,n)=>{L=TOUR[k]||[];i=0;nm=n;if(!L.length)return;$t("tour").hidden=false;show()};
 $t("tN").onclick=()=>{i++;show()};$t("tS").onclick=end;addEventListener("keydown",e=>{if(e.key==="Escape"&&!$t("tour").hidden)end()});
 addEventListener("resize",()=>{if(!$t("tour").hidden)show()});
 document.querySelectorAll("section.view").forEach(s=>{const vh=s.querySelector(".vh");if(!vh)return;const k=s.id.replace("v-",""),t=s.getAttribute("aria-label");const b=document.createElement("button");b.className="qbtn";b.type="button";b.textContent="?";b.setAttribute("aria-label","Cómo funciona "+t);b.onclick=()=>start(k,t);vh.appendChild(b)});
 let seen=false;try{seen=!!localStorage.getItem("lc-tour-1")}catch(e){seen=true}
-if(!seen)setTimeout(()=>start("inicio","Tu Consola"),1500);}
+/* el tour solo sale la primera vez: se apunta en ajustes/main (tour_visto), que no se borra como el navegador; quien ya usa La Consola tampoco lo ve */
+if(!seen){let n=0;const wait=()=>{const A=typeof MRC!=="undefined"?MRC.ajustes:null;
+ if(A){if(A.tour_visto||(MRC.dias||[]).length||A.marco_url||A.consola_vista){try{localStorage.setItem("lc-tour-1","1")}catch(e){}if(!A.tour_visto){MRC.ajustes={...A,tour_visto:true};mkSave("ajustes","main",MRC.ajustes)}return}start("inicio","Tu Consola");return}
+ if(++n<20)setTimeout(wait,500);else start("inicio","Tu Consola")};setTimeout(wait,1500)}}
 </script>
 </body></html>
