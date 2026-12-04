@@ -90,6 +90,17 @@ Lo llena ella con el botón de la bombilla. En la reunión semanal, léelo, dile
 ```
 Cuando en la reunión semanal te dé sus números, apúntalos aquí. Los números de cada pieza van en la pieza: `res: { "vis": 1200, "com": 14, "gua": 30, "seg": 5 }` (visualizaciones, comentarios con la palabra, guardados, seguidores nuevos). Solo números que ella te dé o que salgan de sus conectores. Nunca inventes.
 
+### `resultados/lista` y la meta del mes · cómo va la lista
+La meta va en `marco/mes` → `meta`; los números de cada día, en `resultados/lista`:
+```json
+"meta": { "campo": "lista", "minimo": 200, "objetivo": 350, "wow": 500, "fecha": "2026-12-31", "unidad": "en la lista" }
+{ "items": [ { "fecha": "2026-12-04", "total": 30 } ] }
+```
+- Sale en Hoy, dentro de «Tu mes»: el total, la barra hasta la meta, cuántas lleva esta semana, cuántas le faltan al día y un campo para actualizar el número.
+- Cuando ella guarda un número, se apunta la fila de hoy en `resultados/lista` y también `resultados/lanzamiento` → `lista`.
+- Si te dice el número en el chat, añade o cambia la fila de hoy (una por día, sin borrar las anteriores) y pon el mismo número en `resultados/lanzamiento` → `lista`.
+- Si el objetivo del mes no es la lista, no pongas `meta` con `campo: "lista"`.
+
 ### `resultados/informes` · el informe de cada semana (lo escribe Marco)
 ```json
 { "items": [ { "semana": "23 – 29 nov", "fecha": "2026-11-30", "titular": "Los reels con escena real doblan tu alcance", "nota": "5 piezas, comparadas con tu base de 10 semanas. Datos de Instagram.",

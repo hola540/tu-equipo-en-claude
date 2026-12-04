@@ -1,7 +1,7 @@
 ---
 name: la-consola
 description: Instala, encuentra y rellena La Consola, mi tablero de negocio (Hoy, Calendario, Preparar, Emails, Resultados, Ideas y mi perfil). En ella viven también mis fichas. Úsala cuando diga "instala mi consola" y siempre que haya que guardar algo en ella o actualizarla.
-version: 1.2.0
+version: 1.2.1
 ---
 
 # La Consola
@@ -62,7 +62,7 @@ Si en una conversación cambia algo de mis fichas (una oferta, un precio, un pat
 
 ## Actualizar La Consola
 
-La versión de la plantilla de esta skill es la que pone `LC_VER` en `assets/la-consola.html` (ahora, 1.2.0). La que tengo instalada está en `ajustes/main` → `versiones` → `la-consola`. Si no coinciden, hay que actualizar.
+La versión de la plantilla de esta skill es la que pone `LC_VER` en `assets/la-consola.html` (ahora, 1.2.1). La que tengo instalada está en `ajustes/main` → `versiones` → `la-consola`. Si no coinciden, hay que actualizar.
 
 
 Cuando diga "actualiza mi consola" (o CLARA o Marco me hayan avisado de una versión nueva y la haya instalado):
