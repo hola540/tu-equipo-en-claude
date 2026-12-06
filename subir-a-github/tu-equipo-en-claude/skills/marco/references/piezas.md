@@ -58,48 +58,7 @@ Cada reel lleva debajo su **versión de cinco segundos** para días sin tiempo: 
 
 ## Stories
 
-Las stories son para quien ya me sigue. Es salir a la puerta de la tienda a decir "pasa".
-
-- **La primera** es siempre el momento más fuerte, nunca "holi". Lleva una invitación a responder la palabra del regalo (o de la semana).
-- **Cada story tiene una sola cosa que tocar**: encuesta, deslizador, caja de preguntas, enlace o "responde PALABRA". Sin nada que tocar, Instagram deja de enseñarlas.
-- **La última** pide un mensaje directo y repite la palabra.
-- **No nombres la oferta** salvo el día del cupón y las semanas de lista de espera y venta.
-- **Detrás de cámaras** enseña algo que se puede comprar: ella usando su servicio o producto. Si es un servicio confidencial, que lo cuente. Si es digital, que enseñe el resultado.
-- **No lo expliques todo.** Cuanto menos explica, más le responden para saber más.
-- Súbelas todas juntas y déjalas caducar 24 horas antes de subir más.
-
-Los días:
-
-- **Lunes · encuestas (5)**: la 1, el momento fuerte con la palabra; 2 a 4, tres encuestas que dividen sobre su negocio (estudio de mercado, nunca preguntas al azar); 5, "mañana los resultados" y pide mensaje.
-- **Martes · detrás de cámaras (5-6), en hilo** (ver abajo): un momento real de su día contado de una story a la siguiente. Los resultados de las encuestas del lunes y la caja de preguntas para el miércoles ("Pregúntame lo que quieras sobre [tema], respondo mañana") van en la 4 o la 5, como sticker.
-- **Miércoles · preguntas y respuestas (5)**: las tres preguntas que más le hacen y más cerca de lo que vende, con algo que tocar en cada respuesta. Si no le han preguntado nada, puede poner ella la pregunta (la caja compartida no enseña el nombre). Cierra adelantando lo de mañana.
-- **Jueves · detrás de cámaras (4-5), en hilo** (ver abajo): otro momento real, y en la última, "el viernes hay algo".
-- **Viernes · cupón (2-3)** si lo hay: su único día directo. El producto o el resultado, el descuento, la fecha de fin y "responde CUPÓN". Sin cupón, detrás de cámaras corto.
-- **Sábado · el regalo (1-2)**: el regalo en pantalla, pasando sus páginas para que vean lo que se llevan. "Responde [PALABRA] y te lo mando".
-- **Domingo · sorteo (1-2)** si lo hay: un vídeo del premio y "responde SORTEO para entrar". Sin sorteo, una story tranquila de su domingo o nada.
-
-### Las stories en hilo (martes y jueves)
-
-Solo si ella tiene un momento real de la semana para contar (sale del Paso 2 de la reunión semanal: sus historias). Si no lo tiene, ese día se hace como los demás: momentos sueltos, cada uno con su sticker.
-
-- **Mismo largo que las demás**: el número de stories del día y una o dos frases en cada una. El hilo no alarga nada.
-- **La 1**: arriba y grande, una reacción o media frase de 3 a 10 palabras que deja con la intriga y no nombra el tema ("Me acaba de decir: avísame si salgo rara."). Abajo y pequeño, la palabra: "responde [PALABRA] y te mando…". Mucha gente solo ve la primera, así que la palabra tiene que estar ahí.
-- **De la 2 a la penúltima**: cada story es la frase siguiente de lo que está contando. Responde a lo que dejó la anterior y abre algo nuevo. Usa "y", "así que", "porque", "por eso" y los puntos suspensivos para tirar de la siguiente. Cada una añade un dato concreto (un momento, un sitio, algo que alguien dijo) y nada se repite.
-- **El sticker comenta lo que acaba de pasar**: una encuesta ("¿Te pasa? Me bloqueo / Poso feliz") o un deslizador con emoji. Nunca una pregunta que no tiene que ver.
-- **La última**: lo que ofrece, dicho como lo siguiente natural de la historia, y "responde [PALABRA]".
-- Nada inventado: si falta un dato del momento, pregúntaselo.
-
-Ejemplo (una fotógrafa de marca; la palabra es FOTOS):
-
-| Story | Texto | Se toca |
-|---|---|---|
-| 1 | "Me acaba de decir: avísame si salgo rara." + pequeño: responde FOTOS y te mando lo que hago con ella | Responde FOTOS |
-| 2 | "Y lleva diez minutos sin mirar a la cámara… así que le he preguntado por su último viaje." | Encuesta: ¿Te pasa? Me bloqueo / Poso feliz |
-| 3 | "A los dos minutos se estaba riendo. Esa es la foto que irá en su web." | Deslizador ❤️ |
-| 4 | "Por eso mis sesiones empiezan hablando de cualquier cosa menos de fotos." | Encuesta: ¿Lo probarías? Sí / Me da corte |
-| 5 | "Tengo apuntadas las cinco preguntas que les hago a todas. Responde FOTOS y te las mando." | Responde FOTOS |
-
-Formato de cada story: Enseña (qué grabar o enseñar, menos de 14 palabras) · Texto (texto en pantalla, menos de 22 palabras) · Toca (lo que se toca).
+Todo lo de las stories (el look, la idea de cada día, el guion frame a frame, las cuatro formas, lo que se toca y el filtro) está en `references/stories.md`.
 
 ## Captions
 

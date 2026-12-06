@@ -39,4 +39,4 @@ Cuando te pida cambiar algo de su marca ("mi color ahora es este", "cambia la le
 
 ### Su estilo aprobado
 
-En `perfil/marca` hay además `plantillas` (su plantilla de carruseles y stories, la hace y la usa Marco) y `estilo_notas` (lo que ella ha pedido para siempre: "el cierre siempre con fondo oscuro"). Si diseñas algo fuera de Marco, respeta las dos.
+En `perfil/marca` hay además `plantillas` (su plantilla de carruseles y stories, la hace y la usa Marco), `carrusel_look` (su lookbook de carruseles), `stories_look` (su look de stories) y `estilo_notas` (lo que ella ha pedido para siempre: "el cierre siempre con fondo oscuro"). Si diseñas algo fuera de Marco, respeta todo eso.

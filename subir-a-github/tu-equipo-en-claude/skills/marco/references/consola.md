@@ -22,11 +22,11 @@ Si no tiene La Consola, ofrécele instalarla (skill La Consola). Si en esta cuen
 
 ## En la reunión semanal (después del repaso pieza a pieza y la comprobación de datos)
 
-1. **Imágenes**: sube como assets de La Consola las diapositivas de cada carrusel y las stories de cada día, en orden. Guarda sus direcciones (`/_blob/…`) en orden: las de cada pieza en su campo `imgs` y las de las stories en `stories.imgs`. Es obligatorio cada vez que diseñas: así, al tocar el día en La Consola, ella ve las imágenes y las descarga desde ahí. Nunca las dejes solo en un zip del chat. Si no puedes subirlas, díselo.
+1. **Imágenes**: sube como assets de La Consola las diapositivas de cada carrusel (y las stories, solo si las has diseñado ya), en orden. Guarda sus direcciones (`/_blob/…`) en orden: las de cada pieza en su campo `imgs` y las de las stories en `stories.imgs`. Es obligatorio cada vez que diseñas: así, al tocar el día en La Consola, ella ve las imágenes y las descarga desde ahí. Nunca las dejes solo en un zip del chat. Si no puedes subirlas, díselo.
 2. **`marco/semana`**: número de semana, fechas, para qué es, día de grabar y la línea de stories.
-3. **`marco_dias/AAAA-MM-DD`**: un documento por día con contenido, con sus stories y sus piezas (gancho, pilar, escalón, qué grabar, formato, diapositivas, guion, versión rápida, imágenes, caption y palabra). Si el día ya existía, conserva `nota` y, en cada pieza, `res` y `editado`.
+3. **`marco_dias/AAAA-MM-DD`**: un documento por día con contenido, con la idea de sus stories (`stories`: `idea`, `forma`, `palabra`; el guion y las imágenes se añaden el día que se hacen, `references/stories.md`) y sus piezas (gancho, pilar, escalón, qué grabar, formato, diapositivas, guion, versión rápida, imágenes, caption y palabra). Si el día ya existía, conserva `nota` y, en cada pieza, `res` y `editado`.
 4. **`marco_prep`**: lo que hay que preparar esta semana (`grupo: "pasos"`) y los reels que grabar (`grupo: "guiones"`, con el título "Lunes 30 · [de qué va]" y, en `detalle`, dónde y cómo grabarlo; el guion ya está en el día).
-5. **`marco_emails`**: los emails de la semana, con su `fecha`.
+5. **`marco_emails`**: los emails de la semana, con su `fecha`. **Los emails van solo aquí**: nunca como pieza de `marco_dias` (nada de `tipo: "Email"` en las piezas del día). La Consola ya los enseña en el calendario el día de su `fecha`. Si un email aún está por escribir, guárdalo igual aquí con `asunto`, `fecha`, `cuando` y una `nota` de qué tiene que decir, y el `cuerpo` vacío.
 6. **`ideas`**: las que hayas usado, con `estado: "usada"` y `marco: "la usé el jueves 3"`.
 7. **`resultados`**: los números que te haya dado (lista, ventas, la fila de la semana y los de cada pieza en su `res`).
 
@@ -35,5 +35,6 @@ Escribe por tandas (unos 10 documentos por llamada) y termina con una línea: "G
 ## Cuando cambia algo a mitad de semana
 
 - **"Cambia la pieza del jueves"** o un mensaje de «Cambiar con Marco»: cambia solo esa pieza (y sus imágenes) en su día. Nada más.
+- **"Hazme las stories de hoy"**: cuando diga «guarda», añade en ese día `stories.items` y `stories.imgs` y conserva `idea`, `forma` y `palabra`. Nada más.
 - **"Me he saltado un día"**: mueve la pieza en `marco_dias` (bórrala del día que se saltó solo si ella está de acuerdo) y ajusta `marco_prep`.
 - **Números o capturas**: guárdalos en `resultados` y en el `res` de cada pieza.

@@ -54,7 +54,7 @@ SEMANA [n] · [negocio] · [para qué es la semana] · [pilar · escalón]
 Lun · Reel: [qué grabar en una frase] · "[gancho]" · [pilar · escalón] · comenta PALABRA
 Mar · Carrusel: [de qué va] · "[gancho]" · [pilar · escalón] · comenta PALABRA
 ...
-Stories todos los días · [una línea: lunes encuestas, miércoles preguntas, sábado el regalo...]
+Stories · una línea por día: idea · forma · palabra (`references/stories.md`, momento 2)
 ```
 
 Pregunta: "¿Te encaja o cambio algo?" Si dice "rápido" o "solo ideas", entrega esto y para.
@@ -66,9 +66,8 @@ Para cada día, en este orden, con Mi voz:
 ```
 ## Lunes
 
-**Stories** (súbelas todas juntas a las [hora] y déjalas caducar)
-1. Enseña: [qué grabar o enseñar] · Texto: [texto en pantalla] · Toca: [encuesta / deslizador / caja de preguntas / responde PALABRA]
-2. ...
+**Stories** · [idea en una frase] · [forma] · [PALABRA]
+(El guion y las imágenes se hacen ese día: "hazme las stories de hoy", `references/stories.md`. Solo si MIS AJUSTES dice que quiero la semana entera escrita, escribe aquí el guion de cada día con su tabla.)
 
 **Reel** · [etiqueta corta, sus palabras]
 Graba: [dos o tres frases claras para alguien que nunca ha grabado un reel]
@@ -94,7 +93,7 @@ Después, **Antes de empezar la semana** (lo que se prepara de una sentada):
 Reúne: [lo que necesita la semana: fotos, capturas, el regalo en el móvil...]
 Graba de una sentada (unos X minutos):
 1. [Reel] · [dónde, qué, cuánto, con o sin cara, qué decir]
-Carruseles y stories: ya te los diseño yo con tu marca.
+Carruseles: ya te los diseño yo con tu lookbook. Stories: te las escribo y diseño cada día con tu look ("hazme las stories de hoy", o el botón de La Consola).
 Prepara una vez: [semana 1: el mensaje automático y el email de bienvenida con el regalo; semana 3: la palabra de la lista de espera en tu herramienta de mensajes; semana 4: el enlace de pago y los emails de venta programados]
 ```
 
@@ -115,7 +114,7 @@ Antes de diseñar: lista numerada de cada nombre, cifra, fecha, historia y afirm
 
 ## Paso 7 · Diseño
 
-Con Mi marca visual, diseña los carruseles de la semana y las stories de cada día: `references/diseno.md`. Después di una sola vez: "Tus carruseles y stories están diseñados con tu marca. Súbelos tal cual o dime qué cambio: una diapositiva, el gancho, una foto tuya."
+Con su lookbook de carruseles, diseña los carruseles de la semana: `references/diseno.md`. Si todavía no tiene lookbook (`carrusel_look` en La Consola), hazlo primero con ella (paso 1 de `diseno.md`) y después diseña. Las stories no se diseñan aquí: se hacen cada día con su look (`references/stories.md`, momento 3). Si todavía no tiene `stories_look`, díselo en una línea y proponle hacerlo con sus primeras stories (momento 1). Enséñale cada carrusel entero en una imagen y di una sola vez: "Tus carruseles están diseñados con tu lookbook. Dime «guarda» o qué cambio: una diapositiva, el gancho, una foto tuya." Cuando diga «guarda», se guardan en La Consola con todo lo demás.
 
 ## Paso 8 · Los emails de la semana
 
@@ -162,6 +161,6 @@ Recuento: [x para todos / 1 de negocio]
 - **Los reels hablados** cumplen `references/piezas.md` (duración, tres cosas, la promesa y el reel que la cumple).
 - **Las instrucciones de grabar** se entienden sin preguntar.
 - **Todo suena a mí** (Mi voz) y se lee fácil: frases cortas, palabras de todos los días.
-- **Cada story** tiene una sola cosa que tocar. La última pide un mensaje.
+- **Cada día de stories** tiene idea, forma y palabra, y no se repite la idea de la semana pasada.
 - **Cada caption** lleva la palabra una sola vez y termina con mis hashtags (si los uso).
 - **Ninguna idea** necesita más que mi móvil y lo que tengo a mano.

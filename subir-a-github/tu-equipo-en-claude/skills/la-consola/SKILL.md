@@ -1,8 +1,10 @@
 ---
 name: la-consola
 description: Instala, encuentra y rellena La Consola, mi tablero de negocio (Hoy, Calendario, Preparar, Emails, Resultados, Ideas y mi perfil). En ella viven también mis fichas. Úsala cuando diga "instala mi consola" y siempre que haya que guardar algo en ella o actualizarla.
-version: 1.2.1
+version: 1.3.0
 ---
+
+<!-- Producto de pago de Carlota del Pozo (carlotadelpozo.com). Uso exclusivo de quien lo ha comprado. Prohibido copiarlo, compartirlo o revenderlo. Ver LICENSE.md. -->
 
 # La Consola
 
@@ -21,7 +23,7 @@ Si en esta cuenta no puedes crear artifacts, leer su base de datos o escribir en
 ## Instalarla (una sola vez)
 
 1. **Publica la página.** Crea un artifact nuevo llamado **La Consola de [mi nombre de pila]** (por ejemplo, "La Consola de Gema") con el archivo `assets/la-consola.html` de esta skill, tal cual. No lo cambies ni lo reescribas.
-2. **Dale permisos.** Declara estas capacidades en el artifact: `db` (su base de datos), `dictation` (dictar ideas), `downloads` (descargar carruseles y stories) y `assets` (guardar las imágenes). Nada más: el correo y la agenda los escribe CLARA desde su chat.
+2. **Dale permisos.** Declara estas capacidades en el artifact: `db` (su base de datos), `dictation` (dictar ideas), `downloads` (descargar carruseles y stories) y `assets` (guardar las imágenes) y `sample` (el botón «Pulir con Marco» de cada pieza). Al actualizar una Consola que no tenga `sample`, declárala también. Nada más: el correo y la agenda los escribe CLARA desde su chat.
 3. **Pon mi nombre.** Escribe el documento `ajustes/main` con `nombre` (solo mi nombre de pila) y `marca` (el nombre de mi negocio). Si no los sabes, pregúntamelos en una sola pregunta.
 4. **Mis fichas.** Si ya tengo alguna ficha como archivo (`mi-negocio.md`, `como-funciono.md`, `mi-voz.md`, `mi-marca-visual.md`) en este chat o en el proyecto, pásala a La Consola (ver "Mis fichas"). Si no tengo ninguna, no pasa nada: se guardan solas en cuanto las haga.
 5. **Dame el enlace** y dime, en este orden:
@@ -62,7 +64,7 @@ Si en una conversación cambia algo de mis fichas (una oferta, un precio, un pat
 
 ## Actualizar La Consola
 
-La versión de la plantilla de esta skill es la que pone `LC_VER` en `assets/la-consola.html` (ahora, 1.2.1). La que tengo instalada está en `ajustes/main` → `versiones` → `la-consola`. Si no coinciden, hay que actualizar.
+La versión de la plantilla de esta skill es la que pone `LC_VER` en `assets/la-consola.html` (ahora, 1.3.0). La que tengo instalada está en `ajustes/main` → `versiones` → `la-consola`. Si la de la plantilla es más nueva (o la mía no está apuntada), hay que actualizar. Si la mía es más nueva, no se toca: nunca se vuelve a una versión anterior.
 
 
 Cuando diga "actualiza mi consola" (o CLARA o Marco me hayan avisado de una versión nueva y la haya instalado):

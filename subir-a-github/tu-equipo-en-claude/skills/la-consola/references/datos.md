@@ -10,6 +10,9 @@ Fechas siempre en formato `AAAA-MM-DD`. Textos en castellano, con la voz de la c
   "fecha": "2026-12-03",
   "dia": "Jue 3 · Carrusel",
   "stories": {
+    "idea": "Detrás de cámaras: la clienta que no quería salir en fotos",
+    "forma": "Conversación",
+    "palabra": "FOTOS",
     "nota": "súbelas todas juntas a las 9:30 y déjalas caducar",
     "items": [ { "ensena": "qué se ve en la story", "texto": "texto que va encima", "toca": "Encuesta: Sí / No" } ],
     "imgs": [ "/_blob/…", "/_blob/…" ]
@@ -32,6 +35,7 @@ Fechas siempre en formato `AAAA-MM-DD`. Textos en castellano, con la voz de la c
 ```
 - `tipo`: "Reel", "Reel · hablando", "Carrusel", "Post"…
 - `escalon`: el número del escalón del camino de su clienta (Mi negocio) que trabaja la pieza.
+- `stories`: en la reunión semanal Marco guarda solo `idea`, `forma` y `palabra` (sin `items`). La Consola enseña "Hoy toca" con un botón que copia "Marco, hazme las stories del…". Cuando las hace ese día, añade `items` e `imgs` y conserva lo demás.
 - No escribas `nota`, `editado` ni `res`: son de la clienta. Si el documento ya existe, conserva esos campos.
 
 ### `marco_prep/ID` · lo que hay que preparar
@@ -101,6 +105,12 @@ La meta va en `marco/mes` → `meta`; los números de cada día, en `resultados/
 - Si te dice el número en el chat, añade o cambia la fila de hoy (una por día, sin borrar las anteriores) y pon el mismo número en `resultados/lanzamiento` → `lista`.
 - Si el objetivo del mes no es la lista, no pongas `meta` con `campo: "lista"`.
 
+### `resultados/serie` · visualizaciones día a día
+```json
+{ "items": [ { "fecha": "2026-12-03", "vistas": 7602, "alcance": 5284 } ] }
+```
+- La rellena CLARA cada mañana con el día anterior (últimos 90 días). Resultados pinta las barras de los últimos 30 días y compara los últimos 7 con los 7 anteriores.
+
 ### `resultados/informes` · el informe de cada semana (lo escribe Marco)
 ```json
 { "items": [ { "semana": "23 – 29 nov", "fecha": "2026-11-30", "titular": "Los reels con escena real doblan tu alcance", "nota": "5 piezas, comparadas con tu base de 10 semanas. Datos de Instagram.",
@@ -122,13 +132,18 @@ La meta va en `marco/mes` → `meta`; los números de cada día, en `resultados/
   "frase": "una frase para el día, con su voz",
   "foco": [ "LA prioridad", "la segunda", "la tercera" ],
   "correo": { "importantes": [ { "txt": "Contestar a Ana", "sub": "pregunta por el precio" } ], "borradores": 2 },
-  "agenda": [ { "hora": "10:00", "titulo": "Llamada con Ana", "con": "Ana" } ]
+  "agenda": [ { "hora": "10:00", "titulo": "Llamada con Ana", "con": "Ana" } ],
+  "hecho": "08:41"
 }
 ```
+- `correo.importantes`: solo lo que pide hacer algo. Si no hay nada, déjalo vacío (`[]`): La Consola ya dice «Nada urgente en el correo». Nunca pongas «Nada que contestar» como si fuera una tarea.
+- `hecho`: la hora a la que lo has guardado. La Consola la enseña debajo de cada bloque («De tu mañana con CLARA · 8:41»).
 
 ## Lo que lee cualquiera
 
 - `marco_estado/checks`: lo que ella ha marcado. `dia-AAAA-MM-DD: true` = publicó ese día. `st-AAAA-MM-DD-n: true` = subió la story n. `pz-AAAA-MM-DD-n: true` = publicó la pieza n de ese día (empieza en 0). Un día cuenta como publicado si tiene `dia-…` o si todas sus piezas tienen `pz-…`. Ella puede mover piezas de un día a otro desde la Consola: lee siempre `marco_dias` antes de dar por hecho en qué día está cada pieza.
+- `resultados/negocio`: los números de su negocio que elige ver en «Cómo vas». Cada uno es `{ "v": número, "fecha": "AAAA-MM-DD", "fuente": "a mano" | "CLARA" | "Marco" }` con estas claves: `ventas_mes`, `ventas_24h`, `ingresos_mes` (en euros), `clientas_mes`, `suscriptoras_mes`. Si te dice un número («este mes llevo 3 ventas»), guárdalo aquí con la fecha de hoy y tu nombre en `fuente`, sin borrar los demás. Nunca te inventes un número.
+- `ajustes/main` → `numeros`: los números que ha elegido para «Cómo vas» (hasta 4, en orden). Claves posibles: `alcance`, `seguidoras`, `visitas`, `clics`, `vistas` (de Instagram) y `ventas_mes`, `ventas_24h`, `ingresos_mes`, `clientas_mes`, `suscriptoras_mes`, `lista` (de su negocio). Lo cambia ella desde La Consola; no lo toques salvo que te lo pida.
 - `resultados/diario`: los números de Instagram de los últimos 7 días, que CLARA actualiza cada mañana (`fecha`, `inicio`, `fin`, `alcance`, `seguidoras`, `visitas`, `clics` y `antes` con los mismos números de los 7 días anteriores). «Cómo vas» los usa cuando son más recientes que la última fila de `resultados/semanas`.
 - En `marco_prep`, el `detalle` se ve al tocar «Ver qué hacer». Si es largo, sale el botón Copiar. Si empieza con una línea acabada en dos puntos y una línea en blanco, Copiar copia solo lo que va después.
 - `marco_prep` también recibe las tareas que ella apunta desde la bombilla (con `tuya: true` y, si la puso, `cuando`).
@@ -158,7 +173,7 @@ El texto `md` admite: párrafos, `**negrita**`, listas con `- `, tablas con `|`,
 - **Lecturas, dentro de energia** (opcional): si hizo su carta astral o su diseño humano, añade al final de `secciones` cada lectura entera, con sus cuatro bloques como secciones y el nombre delante: "Carta astral · Tus talentos naturales", "Carta astral · Lo que te reta", "Carta astral · Cómo decides, trabajas, vendes y descansas", "Carta astral · Las mejores estrategias para tu negocio", y lo mismo con "Diseño humano · …". Las tablas tal cual se las contaste. Van solo en `secciones`, para que ella las vea: en `ficha` solo va el resumen. Al añadir una lectura, conserva la otra si ya está.
 
 - **voz** (de Mi voz): Mi voz en una frase · Lo que quiero y lo que no · Movimientos de firma · Ritmo · Palabras mías (etiquetas) · Nunca diría (etiquetas) · Texto de referencia (cita).
-- **marca** (de Mi marca visual): Colores (tabla con código) · Tipografías · Estilo · Logo. Además, Marco guarda aquí `plantillas` (su plantilla de diseño: un objeto con cada archivo y su texto), `plantillas_fecha` y `estilo_notas` (lista de frases: lo que ella ha pedido para siempre). No toques esos campos al actualizar la ficha.
+- **marca** (de Mi marca visual): Colores (tabla con código) · Tipografías · Estilo · Logo. Además, Marco guarda aquí `plantillas` (su plantilla de diseño: un objeto con cada archivo y su texto), `plantillas_fecha`, `carrusel_look` (su lookbook de carruseles, en texto con sus apartados), `stories_look` (su look de stories) y `estilo_notas` (lista de frases: lo que ella ha pedido para siempre). La Consola los enseña en Mi marca visual. No toques esos campos al actualizar la ficha.
 - **contenido** (de Mi negocio, Mi contenido): Mis pilares (tabla) · El camino de mi clienta (tabla de escalones) · Cómo creo · Lo que funciona.
 
 ### `resultados/portadas` · las portadas de las piezas (las guarda Marco con el informe)

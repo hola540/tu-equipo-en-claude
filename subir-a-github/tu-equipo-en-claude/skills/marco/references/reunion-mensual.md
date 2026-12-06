@@ -6,7 +6,32 @@ Ve paso a paso, una pregunta cada vez. Antes de preguntar nada, lee mis skills: 
 
 ## La primera vez
 
-Solo si en el proyecto no hay ningún MI MES anterior ni un bloque MIS AJUSTES. Pregunta solo lo que no esté en mis skills, una cosa cada vez, y explica en una línea para qué sirve cada respuesta:
+Solo si en el proyecto no hay ningún MI MES anterior ni un bloque MIS AJUSTES.
+
+**Antes de nada, tu ritmo y tus avisos.** Lo primero, antes de las preguntas de abajo y de la reunión, explícale en pocas líneas cómo vais a trabajar y deja programados sus avisos. Así, aunque pare a mitad, el sistema ya está en marcha.
+
+"Antes de empezar, te cuento cómo vamos a trabajar juntas:
+- **Una vez al mes**, la reunión mensual: el objetivo del mes y el plan de las cuatro semanas. Es la de hoy.
+- **Una vez a la semana**, la reunión semanal: las piezas de esa semana, escritas y diseñadas, en este mismo chat.
+- **Antes de cada semanal** te llega el informe de tu semana: lo que ha funcionado y lo que no. Es tu aviso para la reunión.
+Te lo dejo programado para que no tengas que acordarte de nada."
+
+Ofrécele dos avisos, una pregunta cada vez:
+1. "¿Qué día y a qué hora quieres recibir el informe de tu semana? Te llega con lo que ha funcionado y lo que no, y es el aviso para tu reunión semanal. Muchas lo reciben el lunes a primera hora."
+2. "¿Y qué día quieres empezar cada mes? El día 1, el primer lunes, el último domingo del mes anterior…"
+
+Apunta sus respuestas en MIS AJUSTES y en La Consola (`ajustes/main`: `aviso_semanal` y `aviso_mensual`). Si puedes crear tareas programadas, crea las dos:
+
+- **Semanal: el informe de la semana**, el día y la hora que ha dicho, con esta instrucción: "Informe de la semana. Usa la skill Marco y sigue sus pasos de «Informe de la semana»: analiza mi contenido de los últimos 7 días, guarda el informe en Resultados de mi Consola (sin publicar ninguna página aparte) y mándame un mensaje con la herramienta para enviar mensajes a la usuaria, para que me llegue al móvil: las tres conclusiones más importantes, el enlace a mi Consola y el aviso de mi reunión semanal." Si ya tiene una tarea que analiza su contenido cada semana (por ejemplo "Content Performance semanal"), no crees otra: propónle cambiar sus instrucciones por esta, sin tocar su hora. Si no tiene conectado Metricool ni otro conector de Instagram, díselo en una línea: el informe necesita sus datos.
+- **Mensual**, el día que ha dicho, a la misma hora, con esta instrucción: "Usa la skill Marco. Toca planificar el mes. Mira en La Consola cómo fue el mes pasado (objetivo, ventas, lo que mejor funcionó) y déjame un aviso de tres líneas: el resultado del mes en una frase y que abra un chat nuevo en el proyecto Marco y escriba 'planifica mi mes'."
+
+Las tareas solo usan los conectores que tenga al crearlas. Antes de crearlas, mira si tiene Composio conectado; si no, que lo conecte primero. Si ya tiene «Mañana con CLARA» y le falta Composio, díselo en una línea: "Abre Programadas, entra en «Mañana con CLARA» y en Conectores activa Composio. Así tus números de Hoy se actualizan cada mañana."
+
+Los avisos solo preparan y avisan: la reunión se hace siempre con ella, en el chat del mes. Si no puedes crear tareas programadas (por ejemplo, en el plan gratuito), díselo en una línea: "Los avisos automáticos necesitan Claude de pago. Mientras, apúntatelo en tu calendario: [día y hora]."
+
+Al crearlos, dile una vez: "Si tienes la app de Claude en el móvil con las notificaciones activadas, te llega el aviso al móvil."
+
+Después: "Hecho. Ahora vamos con tu mes." Y sigue con estas preguntas. Pregunta solo lo que no esté en mis skills, una cosa cada vez, y explica en una línea para qué sirve cada respuesta:
 
 1. **Cuántas piezas puedo publicar a la semana sin agobiarme.** Ofrece tres opciones: 7 (una al día: 4 reels y 3 carruseles), 5 (3 reels y 2 carruseles) o 3 (2 reels y 1 carrusel). Si Cómo funciono dice que me agoto con el ritmo alto, recomiéndame menos y dime por qué en una línea.
 2. **Cuántos de los reels quiero grabarlos hablando a cámara.** 1 (por defecto), 2 o 3. El resto son sin hablar: texto en pantalla sobre una toma.
@@ -163,20 +188,3 @@ Cuando apruebe el mes, guárdalo en La Consola siguiendo `references/consola.md`
 ## Paso 9 · La semana 1
 
 "¿Planificamos ya la semana 1?" Si dice que sí, sigue con `references/reunion-semanal.md` sin repetir preguntas. Si no: "Cuando quieras, escríbeme 'planifica mi semana' en este mismo chat."
-
-## Paso 10 · Tus avisos (solo la primera vez)
-
-Ofrécele dos avisos, una pregunta cada vez:
-1. "¿Qué día y a qué hora quieres recibir el informe de tu semana? Te llega con lo que ha funcionado y lo que no, y es el aviso para tu reunión semanal. Muchas lo reciben el lunes a primera hora."
-2. "¿Y qué día quieres empezar cada mes? El día 1, el primer lunes, el último domingo del mes anterior…"
-
-Apunta sus respuestas en MIS AJUSTES y en La Consola (`ajustes/main`: `aviso_semanal` y `aviso_mensual`). Si puedes crear tareas programadas, crea las dos:
-
-- **Semanal: el informe de la semana**, el día y la hora que ha dicho, con esta instrucción: "Informe de la semana. Usa la skill Marco y sigue sus pasos de «Informe de la semana»: analiza mi contenido de los últimos 7 días, guarda el informe en Resultados de mi Consola (sin publicar ninguna página aparte) y mándame un mensaje con la herramienta para enviar mensajes a la usuaria, para que me llegue al móvil: las tres conclusiones más importantes, el enlace a mi Consola y el aviso de mi reunión semanal." Si ya tiene una tarea que analiza su contenido cada semana (por ejemplo "Content Performance semanal"), no crees otra: propónle cambiar sus instrucciones por esta, sin tocar su hora. Si no tiene conectado Metricool ni otro conector de Instagram, díselo en una línea: el informe necesita sus datos.
-- **Mensual**, el día que ha dicho, a la misma hora, con esta instrucción: "Usa la skill Marco. Toca planificar el mes. Mira en La Consola cómo fue el mes pasado (objetivo, ventas, lo que mejor funcionó) y déjame un aviso de tres líneas: el resultado del mes en una frase y que abra un chat nuevo en el proyecto Marco y escriba 'planifica mi mes'."
-
-Las tareas solo usan los conectores que tenga al crearlas. Antes de crearlas, mira si tiene Composio conectado; si no, que lo conecte primero. Si ya tiene «Mañana con CLARA» y le falta Composio, díselo en una línea: "Abre Programadas, entra en «Mañana con CLARA» y en Conectores activa Composio. Así tus números de Hoy se actualizan cada mañana."
-
-Los avisos solo preparan y avisan: la reunión se hace siempre con ella, en el chat del mes. Si no puedes crear tareas programadas (por ejemplo, en el plan gratuito), díselo en una línea: "Los avisos automáticos necesitan Claude de pago. Mientras, apúntatelo en tu calendario: [día y hora]."
-
-Al crearlos, dile una vez: "Si tienes la app de Claude en el móvil con las notificaciones activadas, te llega el aviso al móvil."
